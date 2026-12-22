@@ -3,7 +3,7 @@
 "use strict";
 var d=document, root=d.documentElement, $=function(s,c){return (c||d).querySelector(s);}, $$=function(s,c){return [].slice.call((c||d).querySelectorAll(s));};
 root.classList.add("js");
-var still=matchMedia("(prefers-reduced-motion: reduce)").matches, dark=matchMedia("(prefers-color-scheme: dark)");
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var RTL=root.dir==="rtl";
 function el(tag,cls,html){var e=d.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
@@ -52,6 +52,28 @@ var up=el("button","up g",'<svg class="ring" viewBox="0 0 56 56" aria-hidden="tr
 up.type="button"; up.setAttribute("aria-label",{ru:"Наверх",uk:"Нагору",es:"Volver arriba",de:"Nach oben",fr:"Haut de page",it:"Torna su",pt:"Voltar ao topo"}[root.lang]||"Back to top"); up.tabIndex=-1;
 d.body.appendChild(up);
 up.addEventListener("click",function(){scrollTo({top:0,behavior:still?"auto":"smooth"}); up.blur();});
+
+/* ============ theme: auto by device, or picked by hand and remembered ============ */
+var sysDark=matchMedia("(prefers-color-scheme: dark)"), metas=$$("meta[name=theme-color]"), pics=$$('source[media*="prefers-color-scheme"]'), picked=""; try{picked=localStorage.getItem("tf_theme")||"";}catch(e){}
+var guessed=picked?"":(root.dataset.theme||"");           // browsers that hide a dark device from pages
+function isDark(){var t=root.dataset.theme; return t?t==="dark":sysDark.matches;}
+function paint(){var k=isDark(), t=root.dataset.theme; pics.forEach(function(s){s.media=t?(k?"all":"not all"):"(prefers-color-scheme: dark)";}); metas.forEach(function(m){m.removeAttribute("media"); m.content=k?"#050508":"#f3f4f9";}); (window.TFphones||[]).forEach(function(p){p.theme();});}
+paint(); sysDark.addEventListener("change",paint);
+if(nav){
+  var names={ru:["Как на устройстве","Светлая","Тёмная"],uk:["Як на пристрої","Світла","Темна"],es:["Como el dispositivo","Claro","Oscuro"],de:["Wie das Gerät","Hell","Dunkel"],fr:["Comme l’appareil","Clair","Sombre"]}[root.lang]||["Match device","Light","Dark"];
+  var th=el("div","thm",[["","<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/>"],["light","<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400\"/>"],["dark","<path d=\"M20 14.500A8 8 0 119.500 4a6.500 6.500 0 0010.500 10.500z\"/>"]].map(function(x,i){return '<button type="button" data-t="'+x[0]+'" title="'+names[i]+'" aria-label="'+names[i]+'">'+svg(x[1])+"</button>";}).join(""));
+  var mark=function(){$$("button",th).forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===picked);});}; mark();
+  var home=function(){var small=matchMedia("(max-width: 1020px)").matches; (small?$(".links",nav):$(".navright",nav)).insertBefore(th,small?null:$(".navright",nav).firstChild);}; home(); addEventListener("resize",home);
+  th.addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b||b.dataset.t===picked) return; var was=isDark();
+    var set=function(){picked=b.dataset.t; try{picked?localStorage.setItem("tf_theme",picked):localStorage.removeItem("tf_theme");}catch(x){} var t=picked||guessed; if(t) root.dataset.theme=t; else delete root.dataset.theme; paint(); mark();};
+    var t2=b.dataset.t||guessed, will=t2?t2==="dark":sysDark.matches; buzz(8);
+    if(d.startViewTransition&&!still&&will!==was){ // the new theme opens like a drop from the button
+      var q=b.getBoundingClientRect(); root.style.setProperty("--ox",q.left+q.width/2+"px"); root.style.setProperty("--oy",q.top+q.height/2+"px"); root.dataset.swap=""; nav.style.viewTransitionName="none";
+      d.startViewTransition(set).finished.finally(function(){delete root.dataset.swap; nav.style.viewTransitionName="";});
+    } else set();
+  });
+}
 
 /* ============ words come into focus ============ */
 $$("h1,h2,.stp h3").forEach(function(h){
@@ -146,11 +168,11 @@ function Phone(os){
   this.show("kb"); this.head("fix"); this.clear();
 }
 Phone.prototype={
-  src:function(n){return this.os==="ios"?"/kb/"+DEMO.ios+"/i-"+n+".webp?v=1":"/kb/"+DEMO.lang+"/a-"+n+"-"+(dark.matches?"dark":"light")+".webp?v=1";},
+  src:function(n){var k=isDark(); return this.os==="ios"?"/kb/"+DEMO.ios+"/i-"+n+(k?"":"-light")+".webp?v=2":"/kb/"+DEMO.lang+"/a-"+n+"-"+(k?"dark":"light")+".webp?v=1";},
   load:function(n){var t=this; if(!this.im[n]){var i=this.im[n]=new Image(); i.alt=""; i.decoding="async"; i.src=this.src(n); this.kb.appendChild(i);} return this.im[n];},
   theme:function(){for(var n in this.im) this.im[n].src=this.src(n);},
   show:function(n){var i=this.load(n); for(var k in this.im) this.im[k].classList.toggle("on",k===n); this.kb.style.height="calc(var(--w)*.948*"+RATIO[this.os][n].toFixed(4)+")"; this.now=n; return i;},
-  head:function(s){var n=DEMO[s][0]; $(".who i",this.box).textContent=[].slice.call(n)[0]||""; $(".who i",this.box).style.setProperty("--av",AV[s]); $(".who b",this.box).textContent=n; $(".who small",this.box).textContent=DEMO.on;},
+  head:function(s){var n=DEMO[s][0]; $(".who i",this.box).textContent=[].slice.call(n)[0]||""; this.box.style.setProperty("--av",AV[s]); $(".who b",this.box).textContent=n; $(".who small",this.box).textContent=DEMO.on;},
   say:function(t,me){var b=el("div","bub"+(me?" me":"")); b.dir="auto"; b.textContent=t; this.msgs.appendChild(b); while(this.msgs.children.length>4) this.msgs.firstChild.remove(); return b;},
   clear:function(){this.txt.className="txt hint"; this.txt.dir="auto"; this.txt.textContent=DEMO.hint;},
   put:function(t,morph){this.txt.className="txt"; this.txt.dir="auto"; if(!morph||RTL){this.txt.textContent=t;return;}
@@ -175,8 +197,7 @@ Phone.prototype={
     this.show("kb"); this.put(D[3],true); await c.wait(2000); await this.post(c,D[3]); await c.wait(1700);
   }
 };
-var phones=[]; function mk(os){var p=new Phone(os); phones.push(p); return p;}
-dark.addEventListener("change",function(){phones.forEach(function(p){p.theme();});});
+var phones=window.TFphones=[]; function mk(os){var p=new Phone(os); phones.push(p); return p;}
 
 /* iPhone / Android switch shared by every phone on the page */
 var OS="ios", osSubs=[]; try{OS=localStorage.getItem("tf_os")||(/android/i.test(navigator.userAgent)?"android":"ios");}catch(e){}

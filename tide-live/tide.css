@@ -1,6 +1,7 @@
 /* Tide Live: the shared site system (site.css) with a sea palette */
 .tide{--b1:#19a7d8;--b2:#1c8fc4;--b3:#23c3b0;--brand:linear-gradient(115deg,#1488d8,#19aecb 55%,#25c4a8);--link:#0b7fb8}
-@media (prefers-color-scheme:dark){.tide{--link:#63cdf2}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tide{--link:#63cdf2}}
+:root[data-theme=dark] .tide{--link:#63cdf2}
 .tide .sky i:nth-child(1){--c:#1488d8}.tide .sky i:nth-child(2){--c:#25c4a8}.tide .sky i:nth-child(3){--c:#f0a35e}
 .tide .logo{background:url("/tide-live/img/logo.png") center/cover}
 .tide .halo{background:conic-gradient(from 20deg,#1488d8,#25c4a8,#f0a35e,#7b6cf6,#1488d8)}
