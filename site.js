@@ -64,13 +64,19 @@ if(nav){
   var th=el("div","thm",[["","<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/>"],["light","<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400\"/>"],["dark","<path d=\"M20 14.500A8 8 0 119.500 4a6.500 6.500 0 0010.500 10.500z\"/>"]].map(function(x,i){return '<button type="button" data-t="'+x[0]+'" title="'+names[i]+'" aria-label="'+names[i]+'">'+svg(x[1])+"</button>";}).join(""));
   var markTheme=function(){$$("button",th).forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===picked);});}; markTheme();
   var home=function(){var small=matchMedia("(max-width: 1020px)").matches; (small?$(".links",nav):$(".navright",nav)).insertBefore(th,small?null:$(".navright",nav).firstChild);}; home(); addEventListener("resize",home);
+  // while the new theme opens, the animation covers the page: a tap ends it and goes where it was aimed
+  var swapping=null;
+  d.addEventListener("click",function(e){
+    if(!swapping||e.target!==root) return; var x=e.clientX,y=e.clientY,v=swapping; v.skipTransition();
+    v.finished.finally(function(){var t=d.elementFromPoint(x,y); t=t&&t.closest("a,button"); if(t) t.click();});
+  });
   th.addEventListener("click",function(e){
     var b=e.target.closest("button"); if(!b||b.dataset.t===picked) return; var was=isDark();
     var set=function(){picked=b.dataset.t; try{picked?localStorage.setItem("tf_theme",picked):localStorage.removeItem("tf_theme");}catch(x){} var t=picked||guessed; if(t) root.dataset.theme=t; else delete root.dataset.theme; paint(); markTheme();};
     var t2=b.dataset.t||guessed, will=t2?t2==="dark":sysDark.matches; buzz(8);
     if(d.startViewTransition&&!still&&will!==was){ // the new theme opens like a drop from the button
       var q=b.getBoundingClientRect(); root.style.setProperty("--ox",q.left+q.width/2+"px"); root.style.setProperty("--oy",q.top+q.height/2+"px"); root.dataset.swap=""; nav.style.viewTransitionName="none";
-      d.startViewTransition(set).finished.finally(function(){delete root.dataset.swap; nav.style.viewTransitionName="";});
+      var v=swapping=d.startViewTransition(set); v.finished.finally(function(){if(swapping!==v) return; swapping=null; delete root.dataset.swap; nav.style.viewTransitionName="";});
     } else set();
   });
 }
