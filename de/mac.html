@@ -16,246 +16,17 @@
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0c111d" media="(prefers-color-scheme: dark)" />
-
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f6f7fb;
-      --surface: #ffffff;
-      --surface-2: #eef2f7;
-      --card: #ffffffcc;
-      --text: #111827;
-      --muted: #667085;
-      --line: #d9e0ea;
-      --accent: #2563eb;
-      --accent2: #0ea5e9;
-      --accent-soft: #e8f1ff;
-      --radius: 24px;
-      --shadow: 0 24px 70px rgba(15,23,42,.12);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0c111d;
-        --surface: #101826;
-        --surface-2: #151f2e;
-        --card: #111827cc;
-        --text: #f8fafc;
-        --muted: #9aa4b2;
-        --line: #263244;
-        --accent: #60a5fa;
-        --accent2: #22d3ee;
-        --accent-soft: #10243d;
-        --shadow: 0 30px 90px rgba(0,0,0,.45);
-      }
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-      background: linear-gradient(180deg, var(--bg), var(--surface-2));
-      color: var(--text);
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
-
-    header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(18px);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; }
-    .logo {
-      width: 46px; height: 46px; border-radius: 16px; display: grid; place-items: center;
-      font-weight: 900; background: linear-gradient(145deg, #111827, #2563eb);
-      box-shadow: var(--shadow); color: white; position: relative;
-    }
-    .logo small { position: absolute; right: 7px; bottom: 5px; font-size: 10px; color: #bfdbfe; }
-    .links { display: flex; align-items: center; gap: 22px; color: var(--muted); font-size: 14px; }
-    .links a:hover { color: var(--text); }
-
-    .navright { display: flex; align-items: center; gap: 14px; }
-    .lang {
-      appearance: none; -webkit-appearance: none;
-      border: 1px solid var(--line); background: var(--surface);
-      color: var(--text); font: inherit; font-size: 14px; font-weight: 700;
-      padding: 9px 34px 9px 34px; border-radius: 999px; cursor: pointer;
-      background-image:
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23667085' stroke-width='1.6' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18'/></svg>"),
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23667085' stroke-width='2' viewBox='0 0 24 24'><path d='M6 9l6 6 6-6'/></svg>");
-      background-repeat: no-repeat, no-repeat;
-      background-position: 11px center, right 12px center;
-    }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 50px; padding: 0 22px; border-radius: 999px; font-weight: 800;
-      border: 1px solid var(--line); background: var(--surface);
-      box-shadow: 0 8px 24px rgba(15,23,42,.06);
-      color: var(--text); cursor: pointer; font-family: inherit; font-size: inherit;
-    }
-    .btn.primary {
-      border: none; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff;
-      box-shadow: 0 18px 46px color-mix(in srgb, var(--accent) 28%, transparent);
-    }
-    .btn:disabled { cursor: not-allowed; opacity: .55; box-shadow: none; }
-    .btn.sm { min-height: 44px; padding: 0 18px; font-size: 14px; }
-
-    .hero { padding: 88px 0 58px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 58px; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px;
-      border: 1px solid var(--line); border-radius: 999px; color: var(--accent);
-      background: var(--accent-soft); font-size: 13px; margin-bottom: 24px; font-weight: 700;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-    h1 { margin: 0; font-size: clamp(42px, 6vw, 74px); line-height: .98; }
-    .lead { max-width: 650px; margin: 24px 0 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.55; color: var(--muted); }
-    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
-    .trust { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 24px; color: var(--muted); font-size: 14px; }
-    .trust span::before { content: "✓"; color: var(--accent); margin-right: 7px; }
-
-    .stage { position: relative; min-height: 560px; display: grid; place-items: center; }
-    .orb {
-      position: absolute; right: -40px; bottom: 20px; width: 430px; height: 430px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 66%);
-      border: 1px solid var(--line); opacity: .55;
-    }
-    .tdot { width: 12px; height: 12px; border-radius: 50%; background: #d9d9de; }
-    .tdot.r { background: #ff5f57; } .tdot.y { background: #febc2e; } .tdot.g { background: #28c840; }
-    .winshot { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #0b1220; }
-
-    /* hero composite scene: app window + real floating panel */
-    .appwin {
-      position: absolute; left: 36px; top: 70px; width: min(330px, 64%);
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      box-shadow: var(--shadow); overflow: hidden; z-index: 1;
-    }
-    .awbar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 14px;
-      background: color-mix(in srgb, var(--surface-2) 80%, transparent); border-bottom: 1px solid var(--line); }
-    .awtitle { margin-left: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
-    .awbody { padding: 22px 20px; display: grid; gap: 14px; }
-    .awline { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text); }
-    .awmuted { color: var(--muted); }
-    .sel { background: color-mix(in srgb, var(--accent) 20%, transparent);
-      box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 4px; padding: 1px 3px; }
-    .heropanel { position: absolute; left: 250px; top: 6px; height: 500px; width: auto;
-      filter: drop-shadow(0 26px 55px rgba(2,6,23,.5)); z-index: 3; }
-
-    section { padding: 78px 0; }
-    .section-head { max-width: 760px; margin-bottom: 34px; }
-    h2 { margin: 0; font-size: clamp(32px, 4vw, 50px); line-height: 1.04; }
-    .section-head p { color: var(--muted); font-size: 18px; line-height: 1.55; }
-
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .card { padding: 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
-      min-height: 210px; box-shadow: 0 14px 38px rgba(15,23,42,.05); }
-    .icon { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center;
-      background: var(--accent-soft); color: var(--accent); margin-bottom: 18px; font-weight: 900; font-size: 22px; }
-    .card h3 { margin: 0 0 10px; font-size: 20px; }
-    .card p { margin: 0; color: var(--muted); line-height: 1.55; }
-
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .faq-grid { margin-top: 16px; }
-    .step { padding: 26px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
-    .step .n { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-      background: var(--accent-soft); color: var(--accent); font-weight: 900; margin-bottom: 16px; }
-    .step h3 { margin: 0 0 8px; font-size: 19px; }
-    .step p { margin: 0; color: var(--muted); line-height: 1.5; }
-
-    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .shot { padding: 10px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line);
-      box-shadow: 0 14px 38px rgba(15,23,42,.08); }
-    .shot .winshot { border-radius: 14px; }
-    .caption { padding: 12px 6px 4px; color: var(--muted); font-size: 13px; }
-
-    .ph { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10; border-radius: inherit;
-      background: repeating-linear-gradient(45deg, var(--surface-2), var(--surface-2) 12px, color-mix(in srgb, var(--accent) 7%, var(--surface-2)) 12px, color-mix(in srgb, var(--accent) 7%, var(--surface-2)) 24px);
-      color: var(--muted); font-size: 13px; font-weight: 700; text-align: center; padding: 14px; }
-
-    .twocol { display: grid; grid-template-columns: .9fr 1.1fr; gap: 22px; align-items: stretch; }
-    .panel { padding: 34px; border-radius: 34px; background: var(--card); border: 1px solid var(--line); }
-    .list { display: grid; gap: 12px; margin-top: 22px; }
-    .list div { padding: 16px; border-radius: 18px; background: color-mix(in srgb, var(--surface-2) 70%, transparent);
-      color: var(--muted); border: 1px solid var(--line); }
-    .list strong { color: var(--text); }
-
-    .layout-feature { padding-top: 42px; }
-    .layout-showcase { display: grid; grid-template-columns: 1.05fr .95fr; gap: 22px; align-items: center;
-      padding: 38px; border-radius: 34px; background: linear-gradient(135deg, var(--accent-soft), var(--card));
-      border: 1px solid var(--line); box-shadow: var(--shadow); }
-    .layout-copy .badge { margin-bottom: 18px; }
-    .layout-copy p { color: var(--muted); font-size: 18px; line-height: 1.6; }
-    .layout-rules { display: grid; gap: 12px; }
-    .layout-rule { display: flex; align-items: center; justify-content: space-between; gap: 18px;
-      padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line);
-      box-shadow: 0 12px 28px rgba(15,23,42,.06); font-weight: 800; }
-    .layout-rule span:last-child { color: var(--accent); }
-
-    .pricing-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 18px; align-items: stretch; }
-    .price-card { padding: 30px; border-radius: 28px; background: var(--card); border: 1px solid var(--line);
-      box-shadow: 0 14px 38px rgba(15,23,42,.06); display: flex; flex-direction: column;
-      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
-    .price-card:hover, .price-card:focus-within { border-color: color-mix(in srgb, var(--accent) 44%, var(--line));
-      box-shadow: 0 22px 54px color-mix(in srgb, var(--accent) 16%, transparent); }
-    .plan-name { color: var(--accent); font-size: 13px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
-    .price { margin: 12px 0 8px; font-size: clamp(36px, 5vw, 58px); line-height: 1; font-weight: 900; letter-spacing: -.025em; }
-    .price span { color: var(--muted); font-size: 18px; font-weight: 800; letter-spacing: 0; }
-    .price-card p { color: var(--muted); line-height: 1.55; margin: 0; flex: 1; }
-    .plan-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
-    .plan-actions .btn { width: 100%; min-width: 0; padding-inline: 18px; white-space: nowrap; }
-    .plan-actions .btn.primary { grid-column: 1 / -1; }
-    .plan-actions .btn[hidden] { display: none; }
-    .checkout-state { min-height: 22px; margin-top: 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
-    .checkout-state.ok { color: #16a34a; }
-    .checkout-state.err { color: #dc2626; }
-    .fineprint { margin-top: 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
-
-    .cta { text-align: center; padding: 56px 24px; border-radius: 34px;
-      background: linear-gradient(135deg, var(--accent-soft), var(--card)); border: 1px solid var(--line); box-shadow: var(--shadow); }
-    .cta h2 { margin-bottom: 14px; }
-    .cta .sub { color: var(--muted); font-size: 16px; margin-bottom: 26px; }
-
-    footer { padding: 44px 0; border-top: 1px solid var(--line); color: var(--muted); }
-    .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .foot a { color: var(--text); }
-
-    @media (max-width: 920px) {
-      .hero, .twocol { grid-template-columns: 1fr; }
-      .layout-showcase { grid-template-columns: 1fr; }
-      .pricing-grid { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .steps { grid-template-columns: 1fr; }
-      .links { display: none; }
-      .orb { right: -120px; }
-    }
-    @media (max-width: 560px) {
-      .wrap { width: min(100% - 24px, 1160px); }
-      .hero { padding-top: 54px; }
-      .grid, .shots { grid-template-columns: 1fr; }
-      .trust { display: grid; }
-      .stage { min-height: 470px; }
-      .appwin { left: 0; top: 40px; width: 60%; }
-      .heropanel { left: 48%; top: 0; height: 400px; }
-      .plan-actions { grid-template-columns: 1fr; }
-      .plan-actions .btn.primary { grid-column: auto; }
-    }
-  
-h1{letter-spacing:-.032em}h2{letter-spacing:-.022em}h3{letter-spacing:-.012em}.lead{letter-spacing:-.008em}.btn{letter-spacing:-.006em}
-</style>
-  <link rel="stylesheet" href="/glass.css?v=13">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="keywords" content="keyboard layout per app Mac, automatic keyboard layout switcher macOS, app-specific keyboard layout Mac, automatically change input language Mac, automatic keyboard language switching, TapFixAI">
   <meta property="og:site_name" content="TapFix AI">
-  <meta property="og:image" content="https://tapfixai.app/og-image.png">
+  <meta property="og:image" content="https://tapfixai.app/og-image.png?v=2">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://tapfixai.app/og-image.png">
+  <meta name="twitter:image" content="https://tapfixai.app/og-image.png?v=2">
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/site.css?v=1">
   <link rel="canonical" href="https://tapfixai.app/de/mac">
   <meta property="og:url" content="https://tapfixai.app/de/mac">
   <meta property="og:locale" content="de_DE">
@@ -281,90 +52,59 @@ h1{letter-spacing:-.032em}h2{letter-spacing:-.022em}h3{letter-spacing:-.012em}.l
   <link rel="alternate" hreflang="fa" href="https://tapfixai.app/fa/mac">
   <link rel="alternate" hreflang="x-default" href="https://tapfixai.app/mac">
 </head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<header><div class="nav g lg"><a class="brand" href="/de/" aria-label="TapFix AI Home"><span class="logo"></span><span>TapFix AI</span></a><nav class="links" aria-label="Main navigation"><a href="/de/" data-i18n="nav.keyboard">Tastatur</a><a href="/de/mac" data-i18n="nav.mac">Mac</a><a href="/de/support" data-i18n="nav.support">Support</a><a href="/privacy" data-i18n="nav.privacy">Datenschutz</a></nav><div class="navright"><select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="ru">Русский</option></select><a class="get" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="nav.get">Laden</a></div></div></header>
+<main id="top">
+  <div class="wrap hero">
+    <div class="copy">
+      <div class="badge"><span class="dot"></span><span data-i18n="hero.badge">Von Apple notarisiert · macOS 14+ · Apple Silicon</span></div>
+      <h1 data-i18n="hero.title">TapFix AI für macOS</h1>
+      <p class="lead" data-i18n="hero.lead">Korrigiert, schreibt um, übersetzt und hilft beim Text - direkt in der App, in der du tippst. Text markieren, Kurzbefehl drücken, fertig.</p>
+      <div class="actions"><a class="btn primary" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="hero.cta">Für macOS laden</a><a class="btn" href="#pricing" data-i18n="hero.pricing">Preise ansehen</a></div>
+      <ul class="ticks"><li data-i18n="hero.t1">macOS 14 und neuer</li><li data-i18n="hero.t2">Apple Silicon (M1+)</li><li data-i18n="hero.t3">Öffnet per Doppelklick - ohne Terminal</li></ul>
+    </div>
+    <div class="stage" style="--w:300px"><div class="halo"></div><div class="mac" aria-hidden="true"><div class="win"><div class="bar"><i></i><i></i><i></i>Neue Nachricht</div><div class="body"><p>Hallo Anna,</p><p><span class="sel" data-fix="Ich habe deine Nachricht bekommen und wollte mich bedanken.">ich hab deine nachricht bekommen und wollte mich bedanken</span></p><p class="mut">Beste Grüße,</p></div></div><img class="qp" src="/images/mac-panel-en.png?v=7" alt="" width="520" height="1188"><div class="keys"><span class="key g">⌥</span><span class="key g">Q</span></div></div></div>
+  </div>
 
-<body class="mktpage">
-  <header>
-    <div class="nav glass">
-      <a class="brand" href="/de/" aria-label="TapFix AI Home">
-        <div class="logo">TF<small>AI</small></div>
-        <span>TapFix AI</span>
-      </a>
-      <nav class="links" aria-label="Main navigation">
-        <a href="/de/" data-i18n="nav.keyboard">Tastatur</a>
-        <a href="/de/mac" data-i18n="nav.mac">Mac</a>
-        
-        <a href="/de/support" data-i18n="nav.support">Support</a>
-        <a href="/privacy" data-i18n="nav.privacy">Datenschutz</a>
-      </nav>
-      <div class="navright">
-        <select class="lang" id="lang" aria-label="Language">
-          <option value="en">English</option>
-          <option value="ru">Русский</option>
-        </select>
+  <section id="features">
+    <div class="wrap">
+      <div class="head"><h2 data-i18n="about.h">Was ist TapFix AI?</h2><p class="lead rv" data-i18n="about.p">TapFix AI ist ein KI-Texthelfer, der in der Menüleiste lebt und über jeder App funktioniert - Mail, Notizen, Telegram, Pages, deinem Browser. Kein Wechsel in ein eigenes Fenster, kein Hin-und-Her-Kopieren. Markiere den Text dort, wo du arbeitest, ruf ihn per Kurzbefehl oder schwebendem Button auf, und er korrigiert, schreibt um, übersetzt oder antwortet - und setzt das Ergebnis genau an die Stelle der Markierung.</p></div>
+      <div class="bento mt">
+        <article class="t wide low g lit rv"><div class="vis"><div class="diff"><s data-i18n="scene.sel">ich hab deine nachricht bekommen und wollte mich bedanken</s><b data-i18n="scene.fix">Ich habe deine Nachricht bekommen und wollte mich bedanken.</b></div></div><div class="cap"><h3 data-i18n="f1.h">Fehler korrigieren</h3><p data-i18n="f1.p">Korrigiert Tippfehler, Grammatik und Zeichensetzung, ohne Sinn und Stil zu ändern. Sauberer, richtiger Text - ohne Umschreiben, ohne Füllwörter.</p></div></article>
+        <article class="t wide low g lit rv"><div class="vis"><div class="cloud" data-cycle="850"><span>Freundlich</span><span>Professionell</span><span>Kurz</span><span>Ausführlich</span><span>Mit Humor</span><span>Förmlich</span><span>Locker</span><span>Unterstützend</span><span>Experte</span><span>Social Media</span></div></div><div class="cap"><h3 data-i18n="f2.h">Umschreiben in jedem Stil</h3><p data-i18n="f2.p">Schreibt denselben Sinn im gewünschten Ton um: freundlich, professionell, kurz, formell und mehr. Eigene Stile mit eigenem Kurzbefehl hinzufügbar.</p></div></article>
+        <article class="t  low g lit rv"><div class="vis"><div class="hello" data-t="Hello|Hola|Bonjour|Привет|こんにちは|Ciao|안녕하세요|Hallo|Olá|你好"></div></div><div class="cap"><h3 data-i18n="f3.h">Übersetzen · 100 Sprachen</h3><p data-i18n="f3.p">Der Inline-Modus ersetzt die Markierung an Ort und Stelle; der Fenstermodus zeigt die Übersetzung, ohne das Original zu berühren. Natürliche Übersetzung, die den Ton wahrt.</p></div></article>
+        <article class="t  low g lit rv"><div class="vis"><div class="flip" data-a="ghbdtn" data-b="привет"></div></div><div class="cap"><h3 data-i18n="f4.h">Tastaturbelegung korrigieren</h3><p data-i18n="f4.p">In der falschen Belegung getippt? TapFix erkennt es und wandelt den Text in einer Aktion in die richtige Belegung um - in beide Richtungen.</p></div></article>
+        <article class="t  low g lit rv"><div class="vis" data-run><div class="glow" style="--c:#f0b429"></div><div class="emj"></div></div><div class="cap"><h3 data-i18n="f5.h">Emojis</h3><p data-i18n="f5.p">Fügt passende Emojis hinzu, damit die Nachricht lebendiger wirkt - ohne zu übertreiben.</p></div></article>
+        <article class="t  low g lit rv"><div class="vis"><div class="ask g"><p class="me">Hi! Kommst du am Samstag zu Maxis Geburtstag? 🎉</p><p><span class="dots"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span></p></div></div><div class="cap"><h3 data-i18n="f6.h">Assistenten-Fenster</h3><p data-i18n="f6.p">Ein eigenes Chat-Panel: stell eine Frage oder lass etwas schreiben oder erklären, ohne die aktuelle App zu verlassen. Kann vom markierten Text ausgehen.</p></div></article>
+        <article class="t  low g lit rv"><div class="vis"><div class="stack"><div class="g" dir="auto">Lindenstr. 25, Eingang 3, Code 1478</div><div class="g" dir="auto">+49 151 2345 6789</div><div class="g" dir="auto">https://maps.app/tapfix-cafe</div><div class="g" dir="auto">Bestellnummer: 48213</div></div></div><div class="cap"><h3 data-i18n="f7.h">Zwischenablage: Verlauf und Notizen</h3><p data-i18n="f7.p">Bewahrt deinen Kopier-Verlauf auf, um etwas Früheres einzufügen, plus angeheftete Notizen (Vorlagen, Signaturen) mit einem Klick.</p></div></article>
+        <article class="t  low g lit rv"><div class="vis"><div class="flip" style="gap:12px" data-a="⌥Q" data-b="⌥Q"></div></div><div class="cap"><h3 data-i18n="f8.h">Schwebender Button, Kurzbefehle, Menüleiste</h3><p data-i18n="f8.p">Starte ihn über den schwebenden Button an der Markierung, ein Schnellpanel am Cursor, deine Kurzbefehle oder das Menüleisten-Symbol. Themes und Einstellungen inklusive.</p></div></article>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main id="top">
-    <div class="wrap hero">
-      <div>
-        <div class="badge"><span class="dot"></span> <span data-i18n="hero.badge">Von Apple notarisiert · macOS 14+ · Apple Silicon</span></div>
-        <h1 data-i18n="hero.title">TapFix AI für macOS</h1>
-        <p class="lead" data-i18n="hero.lead">Korrigiert, schreibt um, übersetzt und hilft beim Text - direkt in der App, in der du tippst. Text markieren, Kurzbefehl drücken, fertig.</p>
-        <div class="actions">
-          <a class="btn primary" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="hero.cta">Für macOS laden</a>
-          <a class="btn" href="#pricing" data-i18n="hero.pricing">Preise ansehen</a>
-        </div>
-        <div class="trust">
-          <span data-i18n="hero.t1">macOS 14 und neuer</span>
-          <span data-i18n="hero.t2">Apple Silicon (M1+)</span>
-          <span data-i18n="hero.t3">Öffnet per Doppelklick - ohne Terminal</span>
-        </div>
-      </div>
-      <div class="stage" aria-label="TapFix AI panel over an app">
-        <div class="orb"></div>
-        <div class="appwin">
-          <div class="awbar"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span><span class="awtitle" data-i18n="scene.win">Neue Nachricht</span></div>
-          <div class="awbody">
-            <p class="awline" data-i18n="scene.l1">Hallo Anna,</p>
-            <p class="awline"><span class="sel" data-i18n="scene.sel">ich hab deine nachricht bekommen und wollte mich bedanken</span></p>
-            <p class="awline awmuted" data-i18n="scene.l3">Beste Grüße,</p>
-          </div>
-        </div>
-        <img class="heropanel" id="heroPanel" data-pngbase="mac-panel" src="/images/mac-panel-en.png?v=7" alt="TapFix AI quick panel">
-      </div>
-    </div>
+  <section id="keyboard-layout-per-app">
+    <div class="wrap"><div class="split g lit rv">
+      <div class="copy"><div class="badge"><span class="dot"></span><span data-i18n="layout.badge">Jetzt in TapFixAI verfügbar</span></div>
+        <h2 data-i18n="layout.h">Das richtige Tastaturlayout schaltet sich selbst ein</h2><p data-i18n="layout.p">Lege für jede Mac-App eine Eingabesprache fest: CapCut, Telegram, Mail, Safari, Slack, Notizen, Pages und mehr. TapFixAI aktiviert automatisch das gewählte macOS-Layout.</p><p data-i18n="layout.settings"><strong>Einrichtung:</strong> Einstellungen → Tastaturlayout → Layout pro App. Regeln lassen sich jederzeit aktivieren, deaktivieren, bearbeiten oder löschen.</p>
+        <a class="btn primary" href="/de/keyboard-layout-per-app" data-i18n="layout.more">So funktioniert es</a></div>
+      <div class="dock" data-cycle="1300"><div class="app g"><i style="background:linear-gradient(#444,#111)">C</i>CapCut<em>Englisch</em></div><div class="app g"><i style="background:linear-gradient(#5cc0f5,#1c8fe0)">T</i>Telegram<em>Spanisch</em></div><div class="app g"><i style="background:linear-gradient(#53b2ff,#1660f0)">M</i>Mail<em>Deutsch</em></div></div>
+    </div></div>
+  </section>
 
-    <section id="pricing">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-i18n="pricing.h">TapFixAI Pro Preise</h2>
-          <p data-i18n="pricing.p">Starte mit einer kostenlosen 3-Tage-Testversion. Die Testversion enthält bis zu 100 KI-Anfragen pro Tag. TapFixAI Pro kostet $5/Monat oder $50/Jahr und enthält bis zu 1000 erfolgreiche KI-Anfragen pro Tag.</p>
-        </div>
-        <div class="pricing-grid">
-          <article class="price-card">
-            <div class="plan-name">TapFixAI Pro</div>
-            <div class="price">$5<span data-i18n="pricing.monthUnit">/Monat</span></div>
-            <p data-i18n="pricing.monthDesc">Monatlicher Zugriff auf die notarisierte macOS-App mit KI-Korrektur, Umschreiben, Übersetzung, Assistent, Hotkeys, schwebender Schaltfläche, Zwischenablage-Verlauf und Notizen.</p>
-            <div class="plan-actions">
-              <button class="btn primary" type="button" data-plan="monthly" data-checkout-action="trial" data-fallback-price="pri_01kwvzfz1hx5p8za7p3z6gtt6h" data-paddle-price="pri_01kwvzfz1hx5p8za7p3z6gtt6h" data-i18n="pricing.trialMonthly">3 Tage testen - $5/Monat</button>
+  <section id="pricing">
+    <div class="wrap">
+      <div class="head"><h2 data-i18n="pricing.h">TapFixAI Pro Preise</h2><p class="lead rv" data-i18n="pricing.p">Starte mit einer kostenlosen 3-Tage-Testversion. Die Testversion enthält bis zu 100 KI-Anfragen pro Tag. TapFixAI Pro kostet $5/Monat oder $50/Jahr und enthält bis zu 1000 erfolgreiche KI-Anfragen pro Tag.</p></div>
+      <div class="plans">
+        <article class="plan g lit rv"><div class="name">TapFixAI Pro</div><div class="price">$5<span data-i18n="pricing.monthUnit">/Monat</span></div><p data-i18n="pricing.monthDesc">Monatlicher Zugriff auf die notarisierte macOS-App mit KI-Korrektur, Umschreiben, Übersetzung, Assistent, Hotkeys, schwebender Schaltfläche, Zwischenablage-Verlauf und Notizen.</p><div class="pa"><button class="btn primary" type="button" data-plan="monthly" data-checkout-action="trial" data-fallback-price="pri_01kwvzfz1hx5p8za7p3z6gtt6h" data-paddle-price="pri_01kwvzfz1hx5p8za7p3z6gtt6h" data-i18n="pricing.trialMonthly">3 Tage testen - $5/Monat</button>
               <button class="btn" type="button" data-plan="monthly" data-checkout-action="pay_now" data-i18n="pricing.payMonthly" hidden>Jetzt zahlen - $5/Monat</button>
-              <a class="btn" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="pricing.downloadMonthly">Für macOS herunterladen</a>
-            </div>
-          </article>
-          <article class="price-card">
-            <div class="plan-name" data-i18n="pricing.bestValue">Bester Wert</div>
-            <div class="price">$50<span data-i18n="pricing.yearUnit">/Jahr</span></div>
-            <p data-i18n="pricing.yearDesc">Jährliches TapFixAI Pro Abo mit denselben Pro-Limits und Lizenzbedingungen, jährlich über unseren Zahlungsanbieter abgerechnet.</p>
-            <div class="plan-actions">
-              <button class="btn primary" type="button" data-plan="yearly" data-checkout-action="trial" data-fallback-price="pri_01kwvzsjwy0yv6brrxxety5erk" data-paddle-price="pri_01kwvzsjwy0yv6brrxxety5erk" data-i18n="pricing.trialYearly">3 Tage testen - $50/Jahr</button>
+              <a class="btn" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="pricing.downloadMonthly">Für macOS herunterladen</a></div></article>
+        <article class="plan best g lit rv"><div class="name">TapFixAI Pro <b data-i18n="pricing.bestValue">Bester Wert</b></div><div class="price">$50<span data-i18n="pricing.yearUnit">/Jahr</span></div><p data-i18n="pricing.yearDesc">Jährliches TapFixAI Pro Abo mit denselben Pro-Limits und Lizenzbedingungen, jährlich über unseren Zahlungsanbieter abgerechnet.</p><div class="pa"><button class="btn primary" type="button" data-plan="yearly" data-checkout-action="trial" data-fallback-price="pri_01kwvzsjwy0yv6brrxxety5erk" data-paddle-price="pri_01kwvzsjwy0yv6brrxxety5erk" data-i18n="pricing.trialYearly">3 Tage testen - $50/Jahr</button>
               <button class="btn" type="button" data-plan="yearly" data-checkout-action="pay_now" data-i18n="pricing.payYearly" hidden>Jetzt zahlen - $50/Jahr</button>
-              <a class="btn" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="pricing.downloadYearly">Für macOS herunterladen</a>
-            </div>
-          </article>
-        </div>
-        <div class="checkout-state" id="checkoutStatus" role="status" aria-live="polite"></div>
-        <div hidden aria-hidden="true">
+              <a class="btn" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="pricing.downloadYearly">Für macOS herunterladen</a></div></article>
+      </div>
+      <div class="checkout-state" id="checkoutStatus" role="status" aria-live="polite"></div>
+      <div hidden aria-hidden="true">
           <span data-checkout-msg="opening" data-i18n="checkout.opening">Sicherer Paddle Checkout wird geöffnet...</span>
           <span data-checkout-msg="openError" data-i18n="checkout.openError">Checkout konnte nicht geöffnet werden. Bitte lade die Seite neu oder kontaktiere support@tapfixai.app.</span>
           <span data-checkout-msg="success" data-i18n="checkout.success">Checkout abgeschlossen. Öffne TapFix AI auf deinem Mac, um den Pro-Zugriff sicher über deine Lizenz zu aktivieren.</span>
@@ -372,172 +112,60 @@ h1{letter-spacing:-.032em}h2{letter-spacing:-.022em}h3{letter-spacing:-.012em}.l
           <span data-checkout-msg="loadError" data-i18n="checkout.loadError">Paddle Checkout konnte nicht geladen werden. Bitte lade die Seite neu oder kontaktiere support@tapfixai.app.</span>
           <span data-checkout-msg="initError" data-i18n="checkout.initError">Paddle Checkout konnte nicht gestartet werden. Bitte lade die Seite neu oder kontaktiere support@tapfixai.app.</span>
         </div>
-        <div class="list">
-          <div data-i18n="pricing.trialInfo"><strong>Kostenlose Testversion:</strong> 3 Tage mit bis zu 100 KI-Anfragen pro Tag.</div>
-          <div data-i18n="pricing.paidLimit"><strong>Bezahltes Limit:</strong> bis zu 1000 erfolgreiche KI-Anfragen pro Tag.</div>
-          <div data-i18n="pricing.license"><strong>Lizenz:</strong> Eine Lizenz funktioniert jeweils auf einem aktiven Mac. Du kannst sie jederzeit auf einen anderen Mac übertragen, indem du sie auf dem neuen Gerät aktivierst; der vorherige Mac verliert danach den Pro-Zugriff.</div>
-          <div data-i18n="pricing.distribution"><strong>Bereitstellung:</strong> herunterladbare notarisierte macOS-App, funktioniert außerhalb des Mac App Store, erfordert macOS 14+ und Apple Silicon.</div>
-        </div>
-        <p class="fineprint" data-i18n="pricing.fineprint">Zahlungen werden sicher mit Paddle Checkout geöffnet. Nach dem Checkout musst du auf dieser Website nichts manuell aktivieren: TapFix AI für macOS und der TapFix AI Server verwalten Lizenzaktivierung und Status.</p>
-      </div>
-    </section>
+      <div class="list box g rv"><div data-i18n="pricing.trialInfo"><strong>Kostenlose Testversion:</strong> 3 Tage mit bis zu 100 KI-Anfragen pro Tag.</div><div data-i18n="pricing.paidLimit"><strong>Bezahltes Limit:</strong> bis zu 1000 erfolgreiche KI-Anfragen pro Tag.</div><div data-i18n="pricing.license"><strong>Lizenz:</strong> Eine Lizenz funktioniert jeweils auf einem aktiven Mac. Du kannst sie jederzeit auf einen anderen Mac übertragen, indem du sie auf dem neuen Gerät aktivierst; der vorherige Mac verliert danach den Pro-Zugriff.</div><div data-i18n="pricing.distribution"><strong>Bereitstellung:</strong> herunterladbare notarisierte macOS-App, funktioniert außerhalb des Mac App Store, erfordert macOS 14+ und Apple Silicon.</div></div>
+      <p class="fine" data-i18n="pricing.fineprint">Zahlungen werden sicher mit Paddle Checkout geöffnet. Nach dem Checkout musst du auf dieser Website nichts manuell aktivieren: TapFix AI für macOS und der TapFix AI Server verwalten Lizenzaktivierung und Status.</p>
+    </div>
+  </section>
 
-    <section id="about">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-i18n="about.h">Was ist TapFix AI?</h2>
-          <p data-i18n="about.p">TapFix AI ist ein KI-Texthelfer, der in der Menüleiste lebt und über jeder App funktioniert - Mail, Notizen, Telegram, Pages, deinem Browser. Kein Wechsel in ein eigenes Fenster, kein Hin-und-Her-Kopieren. Markiere den Text dort, wo du arbeitest, ruf ihn per Kurzbefehl oder schwebendem Button auf, und er korrigiert, schreibt um, übersetzt oder antwortet - und setzt das Ergebnis genau an die Stelle der Markierung.</p>
-        </div>
-      </div>
-    </section>
+  <section id="install">
+    <div class="wrap">
+      <div class="head"><h2 data-i18n="inst.h">In 3 Schritten installieren</h2><p class="lead rv" data-i18n="inst.p">Von Apple signiert und notarisiert - öffnet per Doppelklick, ohne Warnungen, ohne Terminal.</p></div>
+      <div class="ln"><div class="step g rv"><h3 data-i18n="inst.s1h">DMG laden</h3><p data-i18n="inst.s1p">Auf „Für macOS laden“ klicken und die geladene Datei öffnen.</p></div><div class="step g rv"><h3 data-i18n="inst.s2h">In „Programme“ ziehen</h3><p data-i18n="inst.s2p">Zieh TapFix AI in den Ordner „Programme“.</p></div><div class="step g rv"><h3 data-i18n="inst.s3h">Öffnen</h3><p data-i18n="inst.s3p">Starte TapFix AI per Doppelklick. Fertig.</p></div></div>
+    </div>
+  </section>
 
-    <section id="features">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-i18n="feat.h">Alles, was es kann</h2>
-          <p data-i18n="feat.p">Ein Textassistent für jede App auf deinem Mac.</p>
-        </div>
-        <div class="grid">
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 11h7M4 16h5"/><path d="M13 16l3 3 5-6"/></svg></div><h3 data-i18n="f1.h">Fehler korrigieren</h3><p data-i18n="f1.p">Korrigiert Tippfehler, Grammatik und Zeichensetzung, ohne Sinn und Stil zu ändern. Sauberer, richtiger Text - ohne Umschreiben, ohne Füllwörter.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></div><h3 data-i18n="f2.h">Umschreiben in jedem Stil</h3><p data-i18n="f2.p">Schreibt denselben Sinn im gewünschten Ton um: freundlich, professionell, kurz, formell und mehr. Eigene Stile mit eigenem Kurzbefehl hinzufügbar.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M10 5c-1 4-3.5 7-6 8.5M6 9c1 2 3 3.5 5 4.5"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg></div><h3 data-i18n="f3.h">Übersetzen · 100 Sprachen</h3><p data-i18n="f3.p">Der Inline-Modus ersetzt die Markierung an Ort und Stelle; der Fenstermodus zeigt die Übersetzung, ohne das Original zu berühren. Natürliche Übersetzung, die den Ton wahrt.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></div><h3 data-i18n="f4.h">Tastaturbelegung korrigieren</h3><p data-i18n="f4.p">In der falschen Belegung getippt? TapFix erkennt es und wandelt den Text in einer Aktion in die richtige Belegung um - in beide Richtungen.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg></div><h3 data-i18n="f5.h">Emojis</h3><p data-i18n="f5.p">Fügt passende Emojis hinzu, damit die Nachricht lebendiger wirkt - ohne zu übertreiben.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div><h3 data-i18n="f6.h">Assistenten-Fenster</h3><p data-i18n="f6.p">Ein eigenes Chat-Panel: stell eine Frage oder lass etwas schreiben oder erklären, ohne die aktuelle App zu verlassen. Kann vom markierten Text ausgehen.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 11h8M8 15h5"/></svg></div><h3 data-i18n="f7.h">Zwischenablage: Verlauf und Notizen</h3><p data-i18n="f7.p">Bewahrt deinen Kopier-Verlauf auf, um etwas Früheres einzufügen, plus angeheftete Notizen (Vorlagen, Signaturen) mit einem Klick.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/></svg></div><h3 data-i18n="f8.h">Schwebender Button, Kurzbefehle, Menüleiste</h3><p data-i18n="f8.p">Starte ihn über den schwebenden Button an der Markierung, ein Schnellpanel am Cursor, deine Kurzbefehle oder das Menüleisten-Symbol. Themes und Einstellungen inklusive.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg></div><h3 data-i18n="layout.cardH">Ein Tastaturlayout pro App</h3><p data-i18n="layout.cardP">Wähle ein Layout für CapCut, Telegram, Mail oder jede andere App. TapFixAI wechselt die Eingabesprache automatisch.</p></article>
-        </div>
-      </div>
-    </section>
+  <section id="permissions">
+    <div class="wrap pair">
+      <div class="panel g lit rv end"><div><h2 data-i18n="perm.h">Erster Start: Berechtigungen</h2><p class="lead" style="margin-top:18px" data-i18n="perm.p">macOS fragt nach zwei Berechtigungen, damit TapFix in allen Apps funktioniert. Nur einmal zu erteilen.</p></div><a class="btn primary" href="/accessibility-disclosure" data-i18n="perm.cta">Erklärung zu Bedienungshilfen</a></div>
+      <div class="panel g rv"><div class="list"><div data-i18n="perm.l1"><strong>Bedienungshilfen:</strong> erlaubt TapFix, den markierten Text zu lesen und das korrigierte, umgeschriebene oder übersetzte Ergebnis in die aktive App einzufügen.</div><div data-i18n="perm.l2"><strong>Eingabeüberwachung:</strong> erlaubt deinen Kurzbefehlen und dem schwebenden Button, Aktionen in jeder App auszulösen.</div><div data-i18n="perm.l3"><strong>Wo:</strong> Systemeinstellungen → Datenschutz & Sicherheit → Bedienungshilfen und Eingabeüberwachung.</div></div></div>
+    </div>
+  </section>
 
-    <section class="layout-feature" id="keyboard-layout-per-app">
-      <div class="wrap layout-showcase">
-        <div class="layout-copy">
-          <div class="badge"><span class="dot"></span><span data-i18n="layout.badge">Jetzt in TapFixAI verfügbar</span></div>
-          <h2 data-i18n="layout.h">Das richtige Tastaturlayout schaltet sich selbst ein</h2>
-          <p data-i18n="layout.p">Lege für jede Mac-App eine Eingabesprache fest: CapCut, Telegram, Mail, Safari, Slack, Notizen, Pages und mehr. TapFixAI aktiviert automatisch das gewählte macOS-Layout.</p>
-          <p data-i18n="layout.settings"><strong>Einrichtung:</strong> Einstellungen → Tastaturlayout → Layout pro App. Regeln lassen sich jederzeit aktivieren, deaktivieren, bearbeiten oder löschen.</p>
-          <div class="actions"><a class="btn primary" href="/de/keyboard-layout-per-app" data-i18n="layout.more">So funktioniert es</a></div>
-        </div>
-        <div class="layout-rules" aria-label="Keyboard layout rules by app">
-          <div class="layout-rule"><span>CapCut</span><span>English</span></div>
-          <div class="layout-rule"><span>Telegram</span><span data-i18n="layout.secondLanguage">Spanisch</span></div>
-          <div class="layout-rule"><span>Mail</span><span data-i18n="layout.thirdLanguage">Deutsch</span></div>
-        </div>
-      </div>
-    </section>
+  <section id="privacy">
+    <div class="wrap pair">
+      <div class="panel g lit rv end"><div><h2 data-i18n="priv.h">Datenschutz</h2><p class="lead" style="margin-top:18px" data-i18n="priv.p">Klar und ehrlich: KI-Aktionen laufen nur, wenn du sie anforderst. Genau das verlässt deinen Mac.</p></div><a class="btn primary" href="/privacy" data-i18n="priv.cta">Datenschutzerklärung</a></div>
+      <div class="panel g rv"><div class="list"><div data-i18n="priv.l1"><strong>KI-Verarbeitung:</strong> wenn du eine Aktion auslöst, wird der markierte Text an unseren Server <strong>api.tapfixai.app</strong> zur Verarbeitung gesendet und das Ergebnis zurückgegeben.</div><div data-i18n="priv.l2"><strong>Lokale Funktionen:</strong> Belegungskorrektur und Zwischenablage-Verlauf laufen auf deinem Gerät.</div><div data-i18n="priv.l3"><strong>Voraussetzungen:</strong> macOS 14 oder neuer, Apple Silicon (M1 und neuer).</div></div></div>
+    </div>
+  </section>
 
-
-    <section id="install">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-i18n="inst.h">In 3 Schritten installieren</h2>
-          <p data-i18n="inst.p">Von Apple signiert und notarisiert - öffnet per Doppelklick, ohne Warnungen, ohne Terminal.</p>
-        </div>
-        <div class="steps">
-          <div class="step"><div class="n">1</div><h3 data-i18n="inst.s1h">DMG laden</h3><p data-i18n="inst.s1p">Auf „Für macOS laden“ klicken und die geladene Datei öffnen.</p></div>
-          <div class="step"><div class="n">2</div><h3 data-i18n="inst.s2h">In „Programme“ ziehen</h3><p data-i18n="inst.s2p">Zieh TapFix AI in den Ordner „Programme“.</p></div>
-          <div class="step"><div class="n">3</div><h3 data-i18n="inst.s3h">Öffnen</h3><p data-i18n="inst.s3p">Starte TapFix AI per Doppelklick. Fertig.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="permissions">
-      <div class="wrap twocol">
-        <div class="panel">
-          <h2 data-i18n="perm.h">Erster Start: Berechtigungen</h2>
-          <p class="lead" data-i18n="perm.p">macOS fragt nach zwei Berechtigungen, damit TapFix in allen Apps funktioniert. Nur einmal zu erteilen.</p>
-          <div class="actions">
-            <a class="btn primary" href="/accessibility-disclosure" data-i18n="perm.cta">Erklärung zu Bedienungshilfen</a>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="list">
-            <div data-i18n="perm.l1"><strong>Bedienungshilfen:</strong> erlaubt TapFix, den markierten Text zu lesen und das korrigierte, umgeschriebene oder übersetzte Ergebnis in die aktive App einzufügen.</div>
-            <div data-i18n="perm.l2"><strong>Eingabeüberwachung:</strong> erlaubt deinen Kurzbefehlen und dem schwebenden Button, Aktionen in jeder App auszulösen.</div>
-            <div data-i18n="perm.l3"><strong>Wo:</strong> Systemeinstellungen → Datenschutz & Sicherheit → Bedienungshilfen und Eingabeüberwachung.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="install-update-uninstall">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-i18n="compliance.h">TapFix AI installieren, aktualisieren und deinstallieren</h2>
-          <p data-i18n="compliance.p">Offizielle Informationen zur Desktop-Software TapFix AI für macOS.</p>
-        </div>
-        <div class="twocol">
-          <div class="panel">
-            <div class="list">
-              <div data-i18n="compliance.product"><strong>Produkt:</strong> TapFix AI für macOS</div>
+  <section id="install-update-uninstall">
+    <div class="wrap">
+      <div class="head"><h2 data-i18n="compliance.h">TapFix AI installieren, aktualisieren und deinstallieren</h2><p class="lead rv" data-i18n="compliance.p">Offizielle Informationen zur Desktop-Software TapFix AI für macOS.</p></div>
+      <div class="pair">
+        <div class="panel g rv"><div class="list"><div data-i18n="compliance.product"><strong>Produkt:</strong> TapFix AI für macOS</div>
               <div data-i18n="compliance.developer"><strong>Entwickler:</strong> TapFix AI</div>
               <div><strong data-i18n="compliance.websiteLabel">Offizielle Website:</strong> <a href="https://tapfixai.app">https://tapfixai.app</a></div>
               <div><strong data-i18n="compliance.supportLabel">Support:</strong> <a href="mailto:support@tapfixai.app">support@tapfixai.app</a></div>
               <div data-i18n="compliance.requirements"><strong>Anforderungen:</strong> macOS 14+, Apple Silicon M1+</div>
-              <div data-i18n="compliance.distribution"><strong>Vertrieb:</strong> nur die offizielle notarisierte DMG von tapfixai.app.</div>
-            </div>
-          </div>
-          <div class="panel">
-            <h3 data-i18n="compliance.uninstallH">TapFix AI deinstallieren</h3>
-            <div class="list">
-              <div data-i18n="compliance.uninstall1">1. Beende TapFix AI über die Menüleiste.</div>
+              <div data-i18n="compliance.distribution"><strong>Vertrieb:</strong> nur die offizielle notarisierte DMG von tapfixai.app.</div></div></div>
+        <div class="panel g rv"><h3 data-i18n="compliance.uninstallH">TapFix AI deinstallieren</h3><div class="list"><div data-i18n="compliance.uninstall1">1. Beende TapFix AI über die Menüleiste.</div>
               <div data-i18n="compliance.uninstall2">2. Öffne Programme.</div>
               <div data-i18n="compliance.uninstall3">3. Ziehe TapFix AI.app in den Papierkorb.</div>
               <div data-i18n="compliance.uninstall4">4. Leere den Papierkorb.</div>
               <div data-i18n="compliance.uninstall5">5. Wenn du Bedienungshilfen/Input-Monitoring aktiviert hast, entferne sie in System Settings → Privacy & Security.</div>
-              <div data-i18n="compliance.background"><strong>Hintergrundkomponenten:</strong> TapFix AI installiert keine gebündelte Drittanbieter-Software und keinen separaten Drittanbieter-Uninstaller. Wenn der Start bei Anmeldung in der App aktiviert wurde, deaktiviere ihn vor der Deinstallation. Nach dem Entfernen von TapFix AI.app ist kein separates Bereinigungstool erforderlich.</div>
-            </div>
-          </div>
-        </div>
-        <div class="steps faq-grid">
-          <div class="step"><div class="n">?</div><h3 data-i18n="compliance.faq1h">Ist TapFix AI von Apple notarisiert?</h3><p data-i18n="compliance.faq1p">Ja. Die macOS-App ist von Apple signiert und notarisiert.</p></div>
-          <div class="step"><div class="n">?</div><h3 data-i18n="compliance.faq2h">Installiert es andere Software?</h3><p data-i18n="compliance.faq2p">Nein. TapFix AI enthält keine gebündelten Drittanbieter-Installer.</p></div>
-          <div class="step"><div class="n">?</div><h3 data-i18n="compliance.faq3h">Kann ich es jederzeit deinstallieren?</h3><p data-i18n="compliance.faq3p">Ja. Nutze jederzeit die Schritte oben.</p></div>
-          <div class="step"><div class="n">?</div><h3 data-i18n="compliance.faq4h">Wo finde ich Daten- und Datenschutzinfos?</h3><p><a href="/privacy" data-i18n="compliance.faq4p">Datenschutzerklärung lesen.</a></p></div>
-        </div>
+              <div data-i18n="compliance.background"><strong>Hintergrundkomponenten:</strong> TapFix AI installiert keine gebündelte Drittanbieter-Software und keinen separaten Drittanbieter-Uninstaller. Wenn der Start bei Anmeldung in der App aktiviert wurde, deaktiviere ihn vor der Deinstallation. Nach dem Entfernen von TapFix AI.app ist kein separates Bereinigungstool erforderlich.</div></div></div>
       </div>
-    </section>
+      <div class="faq g rv"><details open><summary data-i18n="compliance.faq1h">Ist TapFix AI von Apple notarisiert?</summary><p data-i18n="compliance.faq1p">Ja. Die macOS-App ist von Apple signiert und notarisiert.</p></details><details><summary data-i18n="compliance.faq2h">Installiert es andere Software?</summary><p data-i18n="compliance.faq2p">Nein. TapFix AI enthält keine gebündelten Drittanbieter-Installer.</p></details><details><summary data-i18n="compliance.faq3h">Kann ich es jederzeit deinstallieren?</summary><p data-i18n="compliance.faq3p">Ja. Nutze jederzeit die Schritte oben.</p></details><details><summary data-i18n="compliance.faq4h">Wo finde ich Daten- und Datenschutzinfos?</summary><p><a href="/privacy" data-i18n="compliance.faq4p">Datenschutzerklärung lesen.</a></p></details></div>
+    </div>
+  </section>
 
-    <section id="privacy">
-      <div class="wrap twocol">
-        <div class="panel">
-          <h2 data-i18n="priv.h">Datenschutz</h2>
-          <p class="lead" data-i18n="priv.p">Klar und ehrlich: KI-Aktionen laufen nur, wenn du sie anforderst. Genau das verlässt deinen Mac.</p>
-          <div class="actions">
-            <a class="btn primary" href="/privacy" data-i18n="priv.cta">Datenschutzerklärung</a>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="list">
-            <div data-i18n="priv.l1"><strong>KI-Verarbeitung:</strong> wenn du eine Aktion auslöst, wird der markierte Text an unseren Server <strong>api.tapfixai.app</strong> zur Verarbeitung gesendet und das Ergebnis zurückgegeben.</div>
-            <div data-i18n="priv.l2"><strong>Lokale Funktionen:</strong> Belegungskorrektur und Zwischenablage-Verlauf laufen auf deinem Gerät.</div>
-            <div data-i18n="priv.l3"><strong>Voraussetzungen:</strong> macOS 14 oder neuer, Apple Silicon (M1 und neuer).</div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <section id="download">
+    <div class="wrap"><div class="final g rv"><div class="halo"></div><h2 data-i18n="dl.h">TapFix AI für macOS laden</h2><p class="lead" data-i18n="dl.sub">Von Apple notarisiert · macOS 14+ · Apple Silicon</p><div class="actions"><a class="btn primary" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="dl.cta">Für macOS laden</a></div></div></div>
+  </section>
+</main>
+<footer><div class="wrap"><div class="foot"><div data-i18n="foot.copy">© 2026 TapFix AI Studio. Alle Rechte vorbehalten.</div><nav aria-label="Footer"><a href="/de/" data-i18n="foot.keyboard">Tastatur</a><a href="/de/mac" data-i18n="foot.mac">Mac</a><a href="/de/mac#pricing" data-i18n="foot.pricing">Preise</a><a href="/de/support" data-i18n="foot.support">Support</a><a href="/privacy" data-i18n="foot.privacy">Datenschutzerklärung</a><a href="/terms" data-i18n="foot.terms">Bedingungen</a><a href="/refunds" data-i18n="foot.refunds">Erstattungen</a><a href="/de/delete-data" data-i18n="foot.delete">Daten löschen</a><a href="/accessibility-disclosure" data-i18n="foot.acc">Bedienungshilfen</a></nav></div></div></footer>
 
-    <section id="download">
-      <div class="wrap">
-        <div class="cta">
-          <h2 data-i18n="dl.h">TapFix AI für macOS laden</h2>
-          <p class="sub" data-i18n="dl.sub">Von Apple notarisiert · macOS 14+ · Apple Silicon</p>
-          <a class="btn primary" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="dl.cta">Für macOS laden</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-  <div class="wrap foot">
-    <div data-i18n="foot.copy">© 2026 TapFix AI Studio. Alle Rechte vorbehalten.</div>
-    <nav class="foot-links" aria-label="Footer"><a href="/de/" data-i18n="foot.keyboard">Tastatur</a><a href="/de/mac" data-i18n="foot.mac">Mac</a><a href="/de/mac#pricing" data-i18n="foot.pricing">Preise</a><a href="/de/support" data-i18n="foot.support">Support</a><a href="/privacy" data-i18n="foot.privacy">Datenschutzerklärung</a><a href="/terms" data-i18n="foot.terms">Bedingungen</a><a href="/refunds" data-i18n="foot.refunds">Erstattungen</a><a href="/de/delete-data" data-i18n="foot.delete">Daten löschen</a><a href="/accessibility-disclosure" data-i18n="foot.acc">Bedienungshilfen</a></nav>
-  </div>
-</footer>
-
-  <script>window.TF_I18N="/i18n-mac.json";</script>
+<script>window.TF_I18N="/i18n-mac.json";</script>
   <script>
     (function () {
       const PLANS_URL = "https://api.tapfixai.app/macos/billing/plans";
@@ -692,7 +320,8 @@ h1{letter-spacing:-.032em}h2{letter-spacing:-.022em}h3{letter-spacing:-.012em}.l
       });
     }());
   </script>
-  <script>window.TF_STATIC=true;window.TF_LANG="de";window.TF_PAGE="mac.html";window.TF_AVAIL=["en", "ru", "es", "pt", "fr", "de", "it", "nl", "pl", "uk", "tr", "id", "vi", "th", "zh", "ja", "ko", "hi", "ar", "fa"];</script>
-<script src="/i18n.js?v=4"></script><script src="/motion.js?v=5" defer></script>
+<script type="application/json" id="demo">{"on":"online","hint":"Nachricht","fix":["Lena",["Wo bist du? Wir sind alle schon da","Tisch am Fenster, wir warten auf dich"],"hallo ihc bin in 10 minuetn da","Hallo! Ich bin in 10 Minuten da"],"style":["Jan",["Kannst du morgen früher mit der Schicht anfangen?"],"morgen klappt nicht ein andermal","Leider kann ich morgen nicht früher anfangen. Ich könnte stattdessen einen anderen Tag dieser Woche anbieten."],"reply":["Julia",["Hi! Kommst du am Samstag zu Maxis Geburtstag? 🎉"],"","Klar, ich komme! Wann treffen wir uns? Ich bringe ein Geschenk und einen Kuchen mit 🎂"],"tr":["Mike",["Hey! Are you free tomorrow evening?"],"Gern! Treffen um 7 beim Café","Sure! Let's meet at 7 by the cafe"],"clip":["Kurier",["Könnten Sie mir die genaue Adresse und Telefonnummer für die Lieferung nennen?"],"","Lindenstr. 25, Eingang 3, Code 1478"],"calc":["(5250+3780)×1,1÷4=2483,25"],"lang":"de","ios":"de"}</script>
+<script>window.TF_STATIC=true;window.TF_LANG="de";window.TF_PAGE="mac.html";window.TF_AVAIL=["en", "ru", "es", "pt", "fr", "de", "it", "nl", "pl", "uk", "tr", "id", "vi", "th", "zh", "ja", "ko", "hi", "ar", "fa"];</script>
+<script src="/i18n.js?v=4"></script><script src="/site.js?v=1" defer></script>
 </body>
 </html>

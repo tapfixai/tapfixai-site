@@ -142,7 +142,9 @@
     "compliance.faq4h": "Где информация о данных и приватности?",
     "compliance.faq4p": "Откройте Политику конфиденциальности.",
     "meta.title": "Автоматическое переключение раскладки для приложений на Mac - TapFixAI",
-    "meta.desc": "TapFixAI автоматически переключает раскладку клавиатуры при переходе между приложениями на Mac. Назначьте русский, английский или другой язык для CapCut, Telegram, Почты и любых установленных программ."
+    "meta.desc": "TapFixAI автоматически переключает раскладку клавиатуры при переходе между приложениями на Mac. Назначьте русский, английский или другой язык для CapCut, Telegram, Почты и любых установленных программ.",
+    "nav.get": "Скачать",
+    "scene.fix": "Я получил ваше сообщение и хотел бы сказать спасибо."
   },
   "es": {
     "nav.features": "Funciones",
@@ -272,7 +274,9 @@
     "compliance.faq3h": "¿Puedo desinstalarlo cuando quiera?",
     "compliance.faq3p": "Sí. Usa los pasos de desinstalación anteriores cuando quieras.",
     "compliance.faq4h": "¿Dónde está la información de datos y privacidad?",
-    "compliance.faq4p": "Lee la Política de privacidad."
+    "compliance.faq4p": "Lee la Política de privacidad.",
+    "nav.get": "Descargar",
+    "scene.fix": "Recibí tu mensaje y quería darte las gracias."
   },
   "pt": {
     "nav.features": "Recursos",
@@ -402,7 +406,9 @@
     "compliance.faq3h": "Posso desinstalá-lo a qualquer momento?",
     "compliance.faq3p": "Sim. Use as etapas de desinstalação acima quando quiser.",
     "compliance.faq4h": "Onde estão as informações de dados e privacidade?",
-    "compliance.faq4p": "Leia a Política de Privacidade."
+    "compliance.faq4p": "Leia a Política de Privacidade.",
+    "nav.get": "Baixar",
+    "scene.fix": "Recebi sua mensagem e queria te agradecer."
   },
   "fr": {
     "nav.features": "Fonctions",
@@ -532,7 +538,9 @@
     "compliance.faq3h": "Puis-je le désinstaller à tout moment ?",
     "compliance.faq3p": "Oui. Utilisez les étapes ci-dessus quand vous le souhaitez.",
     "compliance.faq4h": "Où trouver les informations sur les données et la confidentialité ?",
-    "compliance.faq4p": "Lire la Politique de confidentialité."
+    "compliance.faq4p": "Lire la Politique de confidentialité.",
+    "nav.get": "Télécharger",
+    "scene.fix": "J’ai bien reçu ton message et je voulais te remercier."
   },
   "de": {
     "nav.features": "Funktionen",
@@ -662,7 +670,9 @@
     "compliance.faq3h": "Kann ich es jederzeit deinstallieren?",
     "compliance.faq3p": "Ja. Nutze jederzeit die Schritte oben.",
     "compliance.faq4h": "Wo finde ich Daten- und Datenschutzinfos?",
-    "compliance.faq4p": "Datenschutzerklärung lesen."
+    "compliance.faq4p": "Datenschutzerklärung lesen.",
+    "nav.get": "Laden",
+    "scene.fix": "Ich habe deine Nachricht bekommen und wollte mich bedanken."
   },
   "it": {
     "nav.features": "Funzioni",
@@ -792,7 +802,9 @@
     "compliance.faq3h": "Posso disinstallarlo in qualsiasi momento?",
     "compliance.faq3p": "Sì. Usa i passaggi sopra quando vuoi.",
     "compliance.faq4h": "Dove trovo informazioni su dati e privacy?",
-    "compliance.faq4p": "Leggi l'Informativa sulla privacy."
+    "compliance.faq4p": "Leggi l'Informativa sulla privacy.",
+    "nav.get": "Scarica",
+    "scene.fix": "Ho ricevuto il tuo messaggio e volevo ringraziarti."
   },
   "nl": {
     "nav.keyboard": "Toetsenbord",
@@ -916,7 +928,9 @@
     "compliance.faq3h": "Kan ik het op elk moment verwijderen?",
     "compliance.faq3p": "Ja. Gebruik wanneer je wilt de stappen hierboven.",
     "compliance.faq4h": "Waar vind ik info over data en privacy?",
-    "compliance.faq4p": "Lees het privacybeleid."
+    "compliance.faq4p": "Lees het privacybeleid.",
+    "nav.get": "Download",
+    "scene.fix": "Ik heb je bericht ontvangen en wou even bedankt zeggen."
   },
   "pl": {
     "nav.keyboard": "Klawiatura",
@@ -1040,7 +1054,9 @@
     "compliance.faq3h": "Czy mogę odinstalować go w każdej chwili?",
     "compliance.faq3p": "Tak. Użyj powyższych kroków w dowolnym momencie.",
     "compliance.faq4h": "Gdzie są informacje o danych i prywatności?",
-    "compliance.faq4p": "Przeczytaj Politykę prywatności."
+    "compliance.faq4p": "Przeczytaj Politykę prywatności.",
+    "nav.get": "Pobierz",
+    "scene.fix": "Dostałem Twoją wiadomość i chciałem podziękować."
   },
   "uk": {
     "nav.keyboard": "Клавіатура",
@@ -1164,7 +1180,9 @@
     "compliance.faq3h": "Чи можна видалити його будь-коли?",
     "compliance.faq3p": "Так. Скористайтеся кроками вище в будь-який момент.",
     "compliance.faq4h": "Де інформація про дані та приватність?",
-    "compliance.faq4p": "Перегляньте Політику конфіденційності."
+    "compliance.faq4p": "Перегляньте Політику конфіденційності.",
+    "nav.get": "Завантажити",
+    "scene.fix": "Я отримав ваше повідомлення і хотів подякувати."
   },
   "tr": {
     "nav.keyboard": "Klavye",
@@ -1288,7 +1306,9 @@
     "compliance.faq3h": "İstediğim zaman kaldırabilir miyim?",
     "compliance.faq3p": "Evet. Yukarıdaki kaldırma adımlarını istediğiniz zaman kullanın.",
     "compliance.faq4h": "Veri/gizlilik bilgileri nerede?",
-    "compliance.faq4p": "Gizlilik Politikasını okuyun."
+    "compliance.faq4p": "Gizlilik Politikasını okuyun.",
+    "nav.get": "İndir",
+    "scene.fix": "Mesajını aldım ve teşekkür etmek istedim."
   },
   "id": {
     "nav.keyboard": "Keyboard",
@@ -1412,7 +1432,9 @@
     "compliance.faq3h": "Bisakah saya menghapusnya kapan saja?",
     "compliance.faq3p": "Ya. Gunakan langkah uninstall di atas kapan saja.",
     "compliance.faq4h": "Di mana info data/privasi saya?",
-    "compliance.faq4p": "Baca Kebijakan Privasi."
+    "compliance.faq4p": "Baca Kebijakan Privasi.",
+    "nav.get": "Unduh",
+    "scene.fix": "Saya sudah menerima pesanmu dan ingin mengucapkan terima kasih."
   },
   "vi": {
     "nav.keyboard": "Bàn phím",
@@ -1536,7 +1558,9 @@
     "compliance.faq3h": "Tôi có thể gỡ bất cứ lúc nào không?",
     "compliance.faq3p": "Có. Dùng các bước gỡ ở trên bất cứ lúc nào.",
     "compliance.faq4h": "Thông tin dữ liệu/quyền riêng tư ở đâu?",
-    "compliance.faq4p": "Đọc Chính sách quyền riêng tư."
+    "compliance.faq4p": "Đọc Chính sách quyền riêng tư.",
+    "nav.get": "Tải về",
+    "scene.fix": "Mình đã nhận được tin nhắn của bạn và muốn gửi lời cảm ơn."
   },
   "th": {
     "nav.keyboard": "แป้นพิมพ์",
@@ -1660,7 +1684,9 @@
     "compliance.faq3h": "ถอนการติดตั้งได้ทุกเมื่อไหม?",
     "compliance.faq3p": "ได้ ใช้ขั้นตอนด้านบนได้ทุกเมื่อ",
     "compliance.faq4h": "ข้อมูลและความเป็นส่วนตัวอยู่ที่ไหน?",
-    "compliance.faq4p": "อ่านนโยบายความเป็นส่วนตัว"
+    "compliance.faq4p": "อ่านนโยบายความเป็นส่วนตัว",
+    "nav.get": "ดาวน์โหลด",
+    "scene.fix": "ฉันได้รับข้อความของคุณแล้ว และอยากขอบคุณค่ะ"
   },
   "zh": {
     "nav.keyboard": "键盘",
@@ -1784,7 +1810,9 @@
     "compliance.faq3h": "我可以随时卸载吗？",
     "compliance.faq3p": "可以。随时按上面的步骤卸载。",
     "compliance.faq4h": "数据/隐私信息在哪里？",
-    "compliance.faq4p": "阅读隐私政策。"
+    "compliance.faq4p": "阅读隐私政策。",
+    "nav.get": "下载",
+    "scene.fix": "我收到了你的消息，想说声谢谢。"
   },
   "ja": {
     "nav.keyboard": "キーボード",
@@ -1908,7 +1936,9 @@
     "compliance.faq3h": "いつでもアンインストールできますか？",
     "compliance.faq3p": "はい。上記の手順をいつでも使用できます。",
     "compliance.faq4h": "データ/プライバシー情報はどこですか？",
-    "compliance.faq4p": "プライバシーポリシーを読む。"
+    "compliance.faq4p": "プライバシーポリシーを読む。",
+    "nav.get": "ダウンロード",
+    "scene.fix": "メッセージを受け取りました。お礼を伝えたくてご連絡しました。"
   },
   "ko": {
     "nav.keyboard": "키보드",
@@ -2032,7 +2062,9 @@
     "compliance.faq3h": "언제든 제거할 수 있나요?",
     "compliance.faq3p": "예. 위 단계를 언제든 사용할 수 있습니다.",
     "compliance.faq4h": "데이터/개인정보 정보는 어디에 있나요?",
-    "compliance.faq4p": "개인정보 처리방침을 읽어보세요."
+    "compliance.faq4p": "개인정보 처리방침을 읽어보세요.",
+    "nav.get": "다운로드",
+    "scene.fix": "메시지 잘 받았고, 고맙다고 말하고 싶었어요."
   },
   "hi": {
     "nav.keyboard": "कीबोर्ड",
@@ -2156,7 +2188,9 @@
     "compliance.faq3h": "क्या मैं इसे कभी भी uninstall कर सकता हूँ?",
     "compliance.faq3p": "हाँ। ऊपर दिए गए uninstall steps कभी भी इस्तेमाल करें।",
     "compliance.faq4h": "मेरा data/privacy info कहाँ है?",
-    "compliance.faq4p": "Privacy Policy पढ़ें।"
+    "compliance.faq4p": "Privacy Policy पढ़ें।",
+    "nav.get": "डाउनलोड",
+    "scene.fix": "मुझे आपका संदेश मिला और मैं धन्यवाद कहना चाहता था।"
   },
   "ar": {
     "nav.keyboard": "لوحة المفاتيح",
@@ -2280,7 +2314,9 @@
     "compliance.faq3h": "هل يمكنني إزالته في أي وقت؟",
     "compliance.faq3p": "نعم. استخدم خطوات الإزالة أعلاه في أي وقت.",
     "compliance.faq4h": "أين معلومات البيانات والخصوصية؟",
-    "compliance.faq4p": "اقرأ سياسة الخصوصية."
+    "compliance.faq4p": "اقرأ سياسة الخصوصية.",
+    "nav.get": "تنزيل",
+    "scene.fix": "وصلتني رسالتك وأردت أن أشكرك."
   },
   "fa": {
     "nav.keyboard": "صفحه‌کلید",
@@ -2404,6 +2440,8 @@
     "compliance.faq3h": "آیا هر زمان می‌توانم آن را حذف کنم؟",
     "compliance.faq3p": "بله. هر زمان خواستید از مراحل حذف بالا استفاده کنید.",
     "compliance.faq4h": "اطلاعات داده و حریم خصوصی کجاست؟",
-    "compliance.faq4p": "سیاست حریم خصوصی را بخوانید."
+    "compliance.faq4p": "سیاست حریم خصوصی را بخوانید.",
+    "nav.get": "دانلود",
+    "scene.fix": "پیامت را گرفتم و خواستم تشکر کنم."
   }
 }

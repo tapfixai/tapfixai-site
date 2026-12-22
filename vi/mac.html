@@ -16,246 +16,17 @@
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0c111d" media="(prefers-color-scheme: dark)" />
-
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f6f7fb;
-      --surface: #ffffff;
-      --surface-2: #eef2f7;
-      --card: #ffffffcc;
-      --text: #111827;
-      --muted: #667085;
-      --line: #d9e0ea;
-      --accent: #2563eb;
-      --accent2: #0ea5e9;
-      --accent-soft: #e8f1ff;
-      --radius: 24px;
-      --shadow: 0 24px 70px rgba(15,23,42,.12);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0c111d;
-        --surface: #101826;
-        --surface-2: #151f2e;
-        --card: #111827cc;
-        --text: #f8fafc;
-        --muted: #9aa4b2;
-        --line: #263244;
-        --accent: #60a5fa;
-        --accent2: #22d3ee;
-        --accent-soft: #10243d;
-        --shadow: 0 30px 90px rgba(0,0,0,.45);
-      }
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-      background: linear-gradient(180deg, var(--bg), var(--surface-2));
-      color: var(--text);
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
-
-    header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(18px);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; }
-    .logo {
-      width: 46px; height: 46px; border-radius: 16px; display: grid; place-items: center;
-      font-weight: 900; background: linear-gradient(145deg, #111827, #2563eb);
-      box-shadow: var(--shadow); color: white; position: relative;
-    }
-    .logo small { position: absolute; right: 7px; bottom: 5px; font-size: 10px; color: #bfdbfe; }
-    .links { display: flex; align-items: center; gap: 22px; color: var(--muted); font-size: 14px; }
-    .links a:hover { color: var(--text); }
-
-    .navright { display: flex; align-items: center; gap: 14px; }
-    .lang {
-      appearance: none; -webkit-appearance: none;
-      border: 1px solid var(--line); background: var(--surface);
-      color: var(--text); font: inherit; font-size: 14px; font-weight: 700;
-      padding: 9px 34px 9px 34px; border-radius: 999px; cursor: pointer;
-      background-image:
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23667085' stroke-width='1.6' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18'/></svg>"),
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23667085' stroke-width='2' viewBox='0 0 24 24'><path d='M6 9l6 6 6-6'/></svg>");
-      background-repeat: no-repeat, no-repeat;
-      background-position: 11px center, right 12px center;
-    }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 50px; padding: 0 22px; border-radius: 999px; font-weight: 800;
-      border: 1px solid var(--line); background: var(--surface);
-      box-shadow: 0 8px 24px rgba(15,23,42,.06);
-      color: var(--text); cursor: pointer; font-family: inherit; font-size: inherit;
-    }
-    .btn.primary {
-      border: none; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff;
-      box-shadow: 0 18px 46px color-mix(in srgb, var(--accent) 28%, transparent);
-    }
-    .btn:disabled { cursor: not-allowed; opacity: .55; box-shadow: none; }
-    .btn.sm { min-height: 44px; padding: 0 18px; font-size: 14px; }
-
-    .hero { padding: 88px 0 58px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 58px; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px;
-      border: 1px solid var(--line); border-radius: 999px; color: var(--accent);
-      background: var(--accent-soft); font-size: 13px; margin-bottom: 24px; font-weight: 700;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-    h1 { margin: 0; font-size: clamp(42px, 6vw, 74px); line-height: .98; }
-    .lead { max-width: 650px; margin: 24px 0 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.55; color: var(--muted); }
-    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
-    .trust { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 24px; color: var(--muted); font-size: 14px; }
-    .trust span::before { content: "✓"; color: var(--accent); margin-right: 7px; }
-
-    .stage { position: relative; min-height: 560px; display: grid; place-items: center; }
-    .orb {
-      position: absolute; right: -40px; bottom: 20px; width: 430px; height: 430px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 66%);
-      border: 1px solid var(--line); opacity: .55;
-    }
-    .tdot { width: 12px; height: 12px; border-radius: 50%; background: #d9d9de; }
-    .tdot.r { background: #ff5f57; } .tdot.y { background: #febc2e; } .tdot.g { background: #28c840; }
-    .winshot { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #0b1220; }
-
-    /* hero composite scene: app window + real floating panel */
-    .appwin {
-      position: absolute; left: 36px; top: 70px; width: min(330px, 64%);
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      box-shadow: var(--shadow); overflow: hidden; z-index: 1;
-    }
-    .awbar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 14px;
-      background: color-mix(in srgb, var(--surface-2) 80%, transparent); border-bottom: 1px solid var(--line); }
-    .awtitle { margin-left: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
-    .awbody { padding: 22px 20px; display: grid; gap: 14px; }
-    .awline { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text); }
-    .awmuted { color: var(--muted); }
-    .sel { background: color-mix(in srgb, var(--accent) 20%, transparent);
-      box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 4px; padding: 1px 3px; }
-    .heropanel { position: absolute; left: 250px; top: 6px; height: 500px; width: auto;
-      filter: drop-shadow(0 26px 55px rgba(2,6,23,.5)); z-index: 3; }
-
-    section { padding: 78px 0; }
-    .section-head { max-width: 760px; margin-bottom: 34px; }
-    h2 { margin: 0; font-size: clamp(32px, 4vw, 50px); line-height: 1.04; }
-    .section-head p { color: var(--muted); font-size: 18px; line-height: 1.55; }
-
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .card { padding: 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
-      min-height: 210px; box-shadow: 0 14px 38px rgba(15,23,42,.05); }
-    .icon { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center;
-      background: var(--accent-soft); color: var(--accent); margin-bottom: 18px; font-weight: 900; font-size: 22px; }
-    .card h3 { margin: 0 0 10px; font-size: 20px; }
-    .card p { margin: 0; color: var(--muted); line-height: 1.55; }
-
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .faq-grid { margin-top: 16px; }
-    .step { padding: 26px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
-    .step .n { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-      background: var(--accent-soft); color: var(--accent); font-weight: 900; margin-bottom: 16px; }
-    .step h3 { margin: 0 0 8px; font-size: 19px; }
-    .step p { margin: 0; color: var(--muted); line-height: 1.5; }
-
-    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .shot { padding: 10px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line);
-      box-shadow: 0 14px 38px rgba(15,23,42,.08); }
-    .shot .winshot { border-radius: 14px; }
-    .caption { padding: 12px 6px 4px; color: var(--muted); font-size: 13px; }
-
-    .ph { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10; border-radius: inherit;
-      background: repeating-linear-gradient(45deg, var(--surface-2), var(--surface-2) 12px, color-mix(in srgb, var(--accent) 7%, var(--surface-2)) 12px, color-mix(in srgb, var(--accent) 7%, var(--surface-2)) 24px);
-      color: var(--muted); font-size: 13px; font-weight: 700; text-align: center; padding: 14px; }
-
-    .twocol { display: grid; grid-template-columns: .9fr 1.1fr; gap: 22px; align-items: stretch; }
-    .panel { padding: 34px; border-radius: 34px; background: var(--card); border: 1px solid var(--line); }
-    .list { display: grid; gap: 12px; margin-top: 22px; }
-    .list div { padding: 16px; border-radius: 18px; background: color-mix(in srgb, var(--surface-2) 70%, transparent);
-      color: var(--muted); border: 1px solid var(--line); }
-    .list strong { color: var(--text); }
-
-    .layout-feature { padding-top: 42px; }
-    .layout-showcase { display: grid; grid-template-columns: 1.05fr .95fr; gap: 22px; align-items: center;
-      padding: 38px; border-radius: 34px; background: linear-gradient(135deg, var(--accent-soft), var(--card));
-      border: 1px solid var(--line); box-shadow: var(--shadow); }
-    .layout-copy .badge { margin-bottom: 18px; }
-    .layout-copy p { color: var(--muted); font-size: 18px; line-height: 1.6; }
-    .layout-rules { display: grid; gap: 12px; }
-    .layout-rule { display: flex; align-items: center; justify-content: space-between; gap: 18px;
-      padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line);
-      box-shadow: 0 12px 28px rgba(15,23,42,.06); font-weight: 800; }
-    .layout-rule span:last-child { color: var(--accent); }
-
-    .pricing-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 18px; align-items: stretch; }
-    .price-card { padding: 30px; border-radius: 28px; background: var(--card); border: 1px solid var(--line);
-      box-shadow: 0 14px 38px rgba(15,23,42,.06); display: flex; flex-direction: column;
-      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
-    .price-card:hover, .price-card:focus-within { border-color: color-mix(in srgb, var(--accent) 44%, var(--line));
-      box-shadow: 0 22px 54px color-mix(in srgb, var(--accent) 16%, transparent); }
-    .plan-name { color: var(--accent); font-size: 13px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
-    .price { margin: 12px 0 8px; font-size: clamp(36px, 5vw, 58px); line-height: 1; font-weight: 900; letter-spacing: -.025em; }
-    .price span { color: var(--muted); font-size: 18px; font-weight: 800; letter-spacing: 0; }
-    .price-card p { color: var(--muted); line-height: 1.55; margin: 0; flex: 1; }
-    .plan-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
-    .plan-actions .btn { width: 100%; min-width: 0; padding-inline: 18px; white-space: nowrap; }
-    .plan-actions .btn.primary { grid-column: 1 / -1; }
-    .plan-actions .btn[hidden] { display: none; }
-    .checkout-state { min-height: 22px; margin-top: 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
-    .checkout-state.ok { color: #16a34a; }
-    .checkout-state.err { color: #dc2626; }
-    .fineprint { margin-top: 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
-
-    .cta { text-align: center; padding: 56px 24px; border-radius: 34px;
-      background: linear-gradient(135deg, var(--accent-soft), var(--card)); border: 1px solid var(--line); box-shadow: var(--shadow); }
-    .cta h2 { margin-bottom: 14px; }
-    .cta .sub { color: var(--muted); font-size: 16px; margin-bottom: 26px; }
-
-    footer { padding: 44px 0; border-top: 1px solid var(--line); color: var(--muted); }
-    .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .foot a { color: var(--text); }
-
-    @media (max-width: 920px) {
-      .hero, .twocol { grid-template-columns: 1fr; }
-      .layout-showcase { grid-template-columns: 1fr; }
-      .pricing-grid { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .steps { grid-template-columns: 1fr; }
-      .links { display: none; }
-      .orb { right: -120px; }
-    }
-    @media (max-width: 560px) {
-      .wrap { width: min(100% - 24px, 1160px); }
-      .hero { padding-top: 54px; }
-      .grid, .shots { grid-template-columns: 1fr; }
-      .trust { display: grid; }
-      .stage { min-height: 470px; }
-      .appwin { left: 0; top: 40px; width: 60%; }
-      .heropanel { left: 48%; top: 0; height: 400px; }
-      .plan-actions { grid-template-columns: 1fr; }
-      .plan-actions .btn.primary { grid-column: auto; }
-    }
-  
-h1{letter-spacing:-.032em}h2{letter-spacing:-.022em}h3{letter-spacing:-.012em}.lead{letter-spacing:-.008em}.btn{letter-spacing:-.006em}
-</style>
-  <link rel="stylesheet" href="/glass.css?v=13">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="keywords" content="keyboard layout per app Mac, automatic keyboard layout switcher macOS, app-specific keyboard layout Mac, automatically change input language Mac, automatic keyboard language switching, TapFixAI">
   <meta property="og:site_name" content="TapFix AI">
-  <meta property="og:image" content="https://tapfixai.app/og-image.png">
+  <meta property="og:image" content="https://tapfixai.app/og-image.png?v=2">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://tapfixai.app/og-image.png">
+  <meta name="twitter:image" content="https://tapfixai.app/og-image.png?v=2">
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/site.css?v=1">
   <link rel="canonical" href="https://tapfixai.app/vi/mac">
   <meta property="og:url" content="https://tapfixai.app/vi/mac">
   <meta property="og:locale" content="vi_VN">
@@ -281,90 +52,59 @@ h1{letter-spacing:-.032em}h2{letter-spacing:-.022em}h3{letter-spacing:-.012em}.l
   <link rel="alternate" hreflang="fa" href="https://tapfixai.app/fa/mac">
   <link rel="alternate" hreflang="x-default" href="https://tapfixai.app/mac">
 </head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<header><div class="nav g lg"><a class="brand" href="/vi/" aria-label="TapFix AI Home"><span class="logo"></span><span>TapFix AI</span></a><nav class="links" aria-label="Main navigation"><a href="/vi/" data-i18n="nav.keyboard">Bàn phím</a><a href="/vi/mac" data-i18n="nav.mac">Mac</a><a href="/vi/support" data-i18n="nav.support">Hỗ trợ</a><a href="/privacy" data-i18n="nav.privacy">Quyền riêng tư</a></nav><div class="navright"><select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="ru">Русский</option></select><a class="get" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="nav.get">Tải về</a></div></div></header>
+<main id="top">
+  <div class="wrap hero">
+    <div class="copy">
+      <div class="badge"><span class="dot"></span><span data-i18n="hero.badge">Được Apple công chứng · macOS 14+ · Apple Silicon</span></div>
+      <h1 data-i18n="hero.title">TapFix AI cho macOS</h1>
+      <p class="lead" data-i18n="hero.lead">Sửa, viết lại, dịch và hỗ trợ văn bản - ngay trong ứng dụng bạn đang gõ. Chọn văn bản, nhấn phím tắt, xong.</p>
+      <div class="actions"><a class="btn primary" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="hero.cta">Tải cho macOS</a><a class="btn" href="#pricing" data-i18n="hero.pricing">Xem giá</a></div>
+      <ul class="ticks"><li data-i18n="hero.t1">macOS 14 trở lên</li><li data-i18n="hero.t2">Apple Silicon (M1+)</li><li data-i18n="hero.t3">Mở bằng nhấp đúp - không cần Terminal</li></ul>
+    </div>
+    <div class="stage" style="--w:300px"><div class="halo"></div><div class="mac" aria-hidden="true"><div class="win"><div class="bar"><i></i><i></i><i></i>Tin nhắn mới</div><div class="body"><p>Chào Anna,</p><p><span class="sel" data-fix="Mình đã nhận được tin nhắn của bạn và muốn gửi lời cảm ơn.">mình đã nhận được tin nhắn của bạn và muốn cảm ơn</span></p><p class="mut">Trân trọng,</p></div></div><img class="qp" src="/images/mac-panel-en.png?v=7" alt="" width="520" height="1188"><div class="keys"><span class="key g">⌥</span><span class="key g">Q</span></div></div></div>
+  </div>
 
-<body class="mktpage">
-  <header>
-    <div class="nav glass">
-      <a class="brand" href="/vi/" aria-label="TapFix AI Home">
-        <div class="logo">TF<small>AI</small></div>
-        <span>TapFix AI</span>
-      </a>
-      <nav class="links" aria-label="Main navigation">
-        <a href="/vi/" data-i18n="nav.keyboard">Bàn phím</a>
-        <a href="/vi/mac" data-i18n="nav.mac">Mac</a>
-        
-        <a href="/vi/support" data-i18n="nav.support">Hỗ trợ</a>
-        <a href="/privacy" data-i18n="nav.privacy">Quyền riêng tư</a>
-      </nav>
-      <div class="navright">
-        <select class="lang" id="lang" aria-label="Language">
-          <option value="en">English</option>
-          <option value="ru">Русский</option>
-        </select>
+  <section id="features">
+    <div class="wrap">
+      <div class="head"><h2 data-i18n="about.h">TapFix AI là gì?</h2><p class="lead rv" data-i18n="about.p">TapFix AI là trợ lý văn bản AI nằm trên thanh menu và hoạt động trên mọi ứng dụng - Mail, Notes, Telegram, Pages, trình duyệt của bạn. Không cần chuyển sang cửa sổ riêng, không sao chép-dán qua lại. Chọn văn bản nơi bạn làm việc, kích hoạt bằng phím tắt hoặc nút nổi, và nó sửa, viết lại, dịch hoặc trả lời - dán kết quả ngay tại chỗ bạn chọn.</p></div>
+      <div class="bento mt">
+        <article class="t wide low g lit rv"><div class="vis"><div class="diff"><s data-i18n="scene.sel">mình đã nhận được tin nhắn của bạn và muốn cảm ơn</s><b data-i18n="scene.fix">Mình đã nhận được tin nhắn của bạn và muốn gửi lời cảm ơn.</b></div></div><div class="cap"><h3 data-i18n="f1.h">Sửa lỗi</h3><p data-i18n="f1.p">Sửa lỗi đánh máy, ngữ pháp và dấu câu mà không thay đổi ý nghĩa hay phong cách. Chỉ văn bản sạch, đúng - không viết lại, không dài dòng.</p></div></article>
+        <article class="t wide low g lit rv"><div class="vis"><div class="cloud" data-cycle="850"><span>Thân thiện</span><span>Chuyên nghiệp</span><span>Ngắn gọn</span><span>Chi tiết</span><span>Hài hước</span><span>Trang trọng</span><span>Thoải mái</span><span>Động viên</span><span>Chuyên gia</span><span>Mạng xã hội</span></div></div><div class="cap"><h3 data-i18n="f2.h">Viết lại theo mọi phong cách</h3><p data-i18n="f2.p">Viết lại cùng ý nghĩa với giọng điệu bạn cần: thân thiện, chuyên nghiệp, ngắn, trang trọng và hơn thế. Thêm phong cách của riêng bạn, mỗi loại một phím tắt.</p></div></article>
+        <article class="t  low g lit rv"><div class="vis"><div class="hello" data-t="Hello|Hola|Bonjour|Привет|こんにちは|Ciao|안녕하세요|Hallo|Olá|你好"></div></div><div class="cap"><h3 data-i18n="f3.h">Dịch · 100 ngôn ngữ</h3><p data-i18n="f3.p">Chế độ nội dòng thay thế phần chọn tại chỗ; chế độ cửa sổ hiển thị bản dịch mà không động tới bản gốc. Dịch tự nhiên, giữ giọng điệu.</p></div></article>
+        <article class="t  low g lit rv"><div class="vis"><div class="flip" data-a="ghbdtn" data-b="привет"></div></div><div class="cap"><h3 data-i18n="f4.h">Sửa bố cục bàn phím</h3><p data-i18n="f4.p">Gõ nhầm bố cục - "ghbdtn" thay vì "привет"? TapFix phát hiện và chuyển văn bản sang đúng bố cục chỉ trong một thao tác, cả hai chiều.</p></div></article>
+        <article class="t  low g lit rv"><div class="vis" data-run><div class="glow" style="--c:#f0b429"></div><div class="emj"></div></div><div class="cap"><h3 data-i18n="f5.h">Emoji</h3><p data-i18n="f5.p">Thêm emoji phù hợp để tin nhắn sống động hơn - mà không quá đà.</p></div></article>
+        <article class="t  low g lit rv"><div class="vis"><div class="ask g"><p class="me">Chào bạn! Thứ Bảy bạn đến sinh nhật Nam không? 🎉</p><p><span class="dots"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span></p></div></div><div class="cap"><h3 data-i18n="f6.h">Cửa sổ trợ lý</h3><p data-i18n="f6.p">Một bảng trò chuyện riêng - đặt câu hỏi hoặc yêu cầu viết hay giải thích điều gì đó, mà không rời ứng dụng hiện tại. Có thể làm việc từ văn bản bạn chọn.</p></div></article>
+        <article class="t  low g lit rv"><div class="vis"><div class="stack"><div class="g" dir="auto">25 Lê Lợi, Quận 1, TP.HCM</div><div class="g" dir="auto">+84 90 123 45 67</div><div class="g" dir="auto">https://maps.app/tapfix-cafe</div><div class="g" dir="auto">Mã đơn hàng: 48213</div></div></div><div class="cap"><h3 data-i18n="f7.h">Lịch sử bảng nhớ tạm & ghi chú</h3><p data-i18n="f7.p">Giữ lịch sử sao chép để bạn dán thứ đã chép trước đó, cùng ghi chú đã ghim (mẫu, chữ ký) dùng lại chỉ với một cú nhấp.</p></div></article>
+        <article class="t  low g lit rv"><div class="vis"><div class="flip" style="gap:12px" data-a="⌥Q" data-b="⌥Q"></div></div><div class="cap"><h3 data-i18n="f8.h">Nút nổi, phím tắt, thanh menu</h3><p data-i18n="f8.p">Kích hoạt từ nút nổi cạnh phần chọn, bảng nhanh tại con trỏ, phím tắt của bạn, hoặc biểu tượng thanh menu. Kèm chủ đề và cài đặt.</p></div></article>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main id="top">
-    <div class="wrap hero">
-      <div>
-        <div class="badge"><span class="dot"></span> <span data-i18n="hero.badge">Được Apple công chứng · macOS 14+ · Apple Silicon</span></div>
-        <h1 data-i18n="hero.title">TapFix AI cho macOS</h1>
-        <p class="lead" data-i18n="hero.lead">Sửa, viết lại, dịch và hỗ trợ văn bản - ngay trong ứng dụng bạn đang gõ. Chọn văn bản, nhấn phím tắt, xong.</p>
-        <div class="actions">
-          <a class="btn primary" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="hero.cta">Tải cho macOS</a>
-          <a class="btn" href="#pricing" data-i18n="hero.pricing">Xem giá</a>
-        </div>
-        <div class="trust">
-          <span data-i18n="hero.t1">macOS 14 trở lên</span>
-          <span data-i18n="hero.t2">Apple Silicon (M1+)</span>
-          <span data-i18n="hero.t3">Mở bằng nhấp đúp - không cần Terminal</span>
-        </div>
-      </div>
-      <div class="stage" aria-label="TapFix AI panel over an app">
-        <div class="orb"></div>
-        <div class="appwin">
-          <div class="awbar"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span><span class="awtitle" data-i18n="scene.win">Tin nhắn mới</span></div>
-          <div class="awbody">
-            <p class="awline" data-i18n="scene.l1">Chào Anna,</p>
-            <p class="awline"><span class="sel" data-i18n="scene.sel">mình đã nhận được tin nhắn của bạn và muốn cảm ơn</span></p>
-            <p class="awline awmuted" data-i18n="scene.l3">Trân trọng,</p>
-          </div>
-        </div>
-        <img class="heropanel" id="heroPanel" data-pngbase="mac-panel" src="/images/mac-panel-en.png?v=7" alt="TapFix AI quick panel">
-      </div>
-    </div>
+  <section id="keyboard-layout-per-app">
+    <div class="wrap"><div class="split g lit rv">
+      <div class="copy"><div class="badge"><span class="dot"></span><span data-i18n="layout.badge">Đã có trong TapFixAI</span></div>
+        <h2 data-i18n="layout.h">Bố cục phù hợp tự động được bật</h2><p data-i18n="layout.p">Gán ngôn ngữ nhập cho từng ứng dụng Mac: CapCut, Telegram, Mail, Safari, Slack, Ghi chú, Pages và nhiều ứng dụng khác. TapFixAI tự động bật bố cục macOS bạn chọn.</p><p data-i18n="layout.settings"><strong>Thiết lập:</strong> Cài đặt → Bố cục bàn phím → Bố cục theo ứng dụng. Bạn có thể bật, tắt, sửa hoặc xóa quy tắc.</p>
+        <a class="btn primary" href="/vi/keyboard-layout-per-app" data-i18n="layout.more">Xem cách hoạt động</a></div>
+      <div class="dock" data-cycle="1300"><div class="app g"><i style="background:linear-gradient(#444,#111)">C</i>CapCut<em>Tiếng Anh</em></div><div class="app g"><i style="background:linear-gradient(#5cc0f5,#1c8fe0)">T</i>Telegram<em>Tiếng Tây Ban Nha</em></div><div class="app g"><i style="background:linear-gradient(#53b2ff,#1660f0)">M</i>Mail<em>Tiếng Đức</em></div></div>
+    </div></div>
+  </section>
 
-    <section id="pricing">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-i18n="pricing.h">Giá TapFixAI Pro</h2>
-          <p data-i18n="pricing.p">Bắt đầu với 3 ngày dùng thử miễn phí. Gói dùng thử gồm tối đa 100 yêu cầu AI mỗi ngày. TapFixAI Pro có giá $5/tháng hoặc $50/năm và gồm tối đa 1000 yêu cầu AI thành công mỗi ngày.</p>
-        </div>
-        <div class="pricing-grid">
-          <article class="price-card">
-            <div class="plan-name">TapFixAI Pro</div>
-            <div class="price">$5<span data-i18n="pricing.monthUnit">/tháng</span></div>
-            <p data-i18n="pricing.monthDesc">Quyền truy cập hằng tháng vào ứng dụng macOS đã notarize với sửa lỗi AI, viết lại, dịch, trợ lý, phím tắt, nút nổi, lịch sử clipboard và ghi chú.</p>
-            <div class="plan-actions">
-              <button class="btn primary" type="button" data-plan="monthly" data-checkout-action="trial" data-fallback-price="pri_01kwvzfz1hx5p8za7p3z6gtt6h" data-paddle-price="pri_01kwvzfz1hx5p8za7p3z6gtt6h" data-i18n="pricing.trialMonthly">Dùng thử 3 ngày - $5/tháng</button>
+  <section id="pricing">
+    <div class="wrap">
+      <div class="head"><h2 data-i18n="pricing.h">Giá TapFixAI Pro</h2><p class="lead rv" data-i18n="pricing.p">Bắt đầu với 3 ngày dùng thử miễn phí. Gói dùng thử gồm tối đa 100 yêu cầu AI mỗi ngày. TapFixAI Pro có giá $5/tháng hoặc $50/năm và gồm tối đa 1000 yêu cầu AI thành công mỗi ngày.</p></div>
+      <div class="plans">
+        <article class="plan g lit rv"><div class="name">TapFixAI Pro</div><div class="price">$5<span data-i18n="pricing.monthUnit">/tháng</span></div><p data-i18n="pricing.monthDesc">Quyền truy cập hằng tháng vào ứng dụng macOS đã notarize với sửa lỗi AI, viết lại, dịch, trợ lý, phím tắt, nút nổi, lịch sử clipboard và ghi chú.</p><div class="pa"><button class="btn primary" type="button" data-plan="monthly" data-checkout-action="trial" data-fallback-price="pri_01kwvzfz1hx5p8za7p3z6gtt6h" data-paddle-price="pri_01kwvzfz1hx5p8za7p3z6gtt6h" data-i18n="pricing.trialMonthly">Dùng thử 3 ngày - $5/tháng</button>
               <button class="btn" type="button" data-plan="monthly" data-checkout-action="pay_now" data-i18n="pricing.payMonthly" hidden>Thanh toán ngay - $5/tháng</button>
-              <a class="btn" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="pricing.downloadMonthly">Tải xuống cho macOS</a>
-            </div>
-          </article>
-          <article class="price-card">
-            <div class="plan-name" data-i18n="pricing.bestValue">Giá tốt nhất</div>
-            <div class="price">$50<span data-i18n="pricing.yearUnit">/năm</span></div>
-            <p data-i18n="pricing.yearDesc">Gói đăng ký TapFixAI Pro hằng năm với cùng giới hạn Pro và điều khoản giấy phép, được tính phí mỗi năm qua nhà cung cấp thanh toán của chúng tôi.</p>
-            <div class="plan-actions">
-              <button class="btn primary" type="button" data-plan="yearly" data-checkout-action="trial" data-fallback-price="pri_01kwvzsjwy0yv6brrxxety5erk" data-paddle-price="pri_01kwvzsjwy0yv6brrxxety5erk" data-i18n="pricing.trialYearly">Dùng thử 3 ngày - $50/năm</button>
+              <a class="btn" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="pricing.downloadMonthly">Tải xuống cho macOS</a></div></article>
+        <article class="plan best g lit rv"><div class="name">TapFixAI Pro <b data-i18n="pricing.bestValue">Giá tốt nhất</b></div><div class="price">$50<span data-i18n="pricing.yearUnit">/năm</span></div><p data-i18n="pricing.yearDesc">Gói đăng ký TapFixAI Pro hằng năm với cùng giới hạn Pro và điều khoản giấy phép, được tính phí mỗi năm qua nhà cung cấp thanh toán của chúng tôi.</p><div class="pa"><button class="btn primary" type="button" data-plan="yearly" data-checkout-action="trial" data-fallback-price="pri_01kwvzsjwy0yv6brrxxety5erk" data-paddle-price="pri_01kwvzsjwy0yv6brrxxety5erk" data-i18n="pricing.trialYearly">Dùng thử 3 ngày - $50/năm</button>
               <button class="btn" type="button" data-plan="yearly" data-checkout-action="pay_now" data-i18n="pricing.payYearly" hidden>Thanh toán ngay - $50/năm</button>
-              <a class="btn" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="pricing.downloadYearly">Tải xuống cho macOS</a>
-            </div>
-          </article>
-        </div>
-        <div class="checkout-state" id="checkoutStatus" role="status" aria-live="polite"></div>
-        <div hidden aria-hidden="true">
+              <a class="btn" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="pricing.downloadYearly">Tải xuống cho macOS</a></div></article>
+      </div>
+      <div class="checkout-state" id="checkoutStatus" role="status" aria-live="polite"></div>
+      <div hidden aria-hidden="true">
           <span data-checkout-msg="opening" data-i18n="checkout.opening">Đang mở Paddle Checkout bảo mật...</span>
           <span data-checkout-msg="openError" data-i18n="checkout.openError">Không thể mở checkout. Vui lòng tải lại trang hoặc liên hệ support@tapfixai.app.</span>
           <span data-checkout-msg="success" data-i18n="checkout.success">Checkout hoàn tất. Mở TapFix AI trên Mac để kích hoạt quyền Pro an toàn qua giấy phép của bạn.</span>
@@ -372,172 +112,60 @@ h1{letter-spacing:-.032em}h2{letter-spacing:-.022em}h3{letter-spacing:-.012em}.l
           <span data-checkout-msg="loadError" data-i18n="checkout.loadError">Không thể tải Paddle Checkout. Vui lòng tải lại trang hoặc liên hệ support@tapfixai.app.</span>
           <span data-checkout-msg="initError" data-i18n="checkout.initError">Không thể khởi tạo Paddle Checkout. Vui lòng tải lại trang hoặc liên hệ support@tapfixai.app.</span>
         </div>
-        <div class="list">
-          <div data-i18n="pricing.trialInfo"><strong>Dùng thử miễn phí:</strong> 3 ngày với tối đa 100 yêu cầu AI mỗi ngày.</div>
-          <div data-i18n="pricing.paidLimit"><strong>Giới hạn trả phí:</strong> tối đa 1000 yêu cầu AI thành công mỗi ngày.</div>
-          <div data-i18n="pricing.license"><strong>Giấy phép:</strong> một giấy phép hoạt động trên một Mac đang hoạt động tại một thời điểm. Bạn có thể chuyển giấy phép sang Mac khác bất kỳ lúc nào bằng cách kích hoạt trên thiết bị mới; Mac trước đó sẽ mất quyền Pro sau khi chuyển.</div>
-          <div data-i18n="pricing.distribution"><strong>Phân phối:</strong> ứng dụng macOS đã notarize để tải xuống, hoạt động ngoài Mac App Store, yêu cầu macOS 14+ và Apple Silicon.</div>
-        </div>
-        <p class="fineprint" data-i18n="pricing.fineprint">Thanh toán được mở an toàn bằng Paddle Checkout. Sau checkout, bạn không cần kích hoạt thủ công trên website này: TapFix AI cho macOS và máy chủ TapFix AI xử lý việc kích hoạt và trạng thái giấy phép.</p>
-      </div>
-    </section>
+      <div class="list box g rv"><div data-i18n="pricing.trialInfo"><strong>Dùng thử miễn phí:</strong> 3 ngày với tối đa 100 yêu cầu AI mỗi ngày.</div><div data-i18n="pricing.paidLimit"><strong>Giới hạn trả phí:</strong> tối đa 1000 yêu cầu AI thành công mỗi ngày.</div><div data-i18n="pricing.license"><strong>Giấy phép:</strong> một giấy phép hoạt động trên một Mac đang hoạt động tại một thời điểm. Bạn có thể chuyển giấy phép sang Mac khác bất kỳ lúc nào bằng cách kích hoạt trên thiết bị mới; Mac trước đó sẽ mất quyền Pro sau khi chuyển.</div><div data-i18n="pricing.distribution"><strong>Phân phối:</strong> ứng dụng macOS đã notarize để tải xuống, hoạt động ngoài Mac App Store, yêu cầu macOS 14+ và Apple Silicon.</div></div>
+      <p class="fine" data-i18n="pricing.fineprint">Thanh toán được mở an toàn bằng Paddle Checkout. Sau checkout, bạn không cần kích hoạt thủ công trên website này: TapFix AI cho macOS và máy chủ TapFix AI xử lý việc kích hoạt và trạng thái giấy phép.</p>
+    </div>
+  </section>
 
-    <section id="about">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-i18n="about.h">TapFix AI là gì?</h2>
-          <p data-i18n="about.p">TapFix AI là trợ lý văn bản AI nằm trên thanh menu và hoạt động trên mọi ứng dụng - Mail, Notes, Telegram, Pages, trình duyệt của bạn. Không cần chuyển sang cửa sổ riêng, không sao chép-dán qua lại. Chọn văn bản nơi bạn làm việc, kích hoạt bằng phím tắt hoặc nút nổi, và nó sửa, viết lại, dịch hoặc trả lời - dán kết quả ngay tại chỗ bạn chọn.</p>
-        </div>
-      </div>
-    </section>
+  <section id="install">
+    <div class="wrap">
+      <div class="head"><h2 data-i18n="inst.h">Cài đặt trong 3 bước</h2><p class="lead rv" data-i18n="inst.p">Được Apple ký và công chứng - mở bằng nhấp đúp, không cảnh báo, không Terminal.</p></div>
+      <div class="ln"><div class="step g rv"><h3 data-i18n="inst.s1h">Tải DMG</h3><p data-i18n="inst.s1p">Nhấp "Tải cho macOS" và mở tệp đã tải.</p></div><div class="step g rv"><h3 data-i18n="inst.s2h">Kéo vào Applications</h3><p data-i18n="inst.s2p">Kéo TapFix AI vào thư mục Applications.</p></div><div class="step g rv"><h3 data-i18n="inst.s3h">Mở</h3><p data-i18n="inst.s3p">Khởi chạy TapFix AI bằng nhấp đúp. Xong.</p></div></div>
+    </div>
+  </section>
 
-    <section id="features">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-i18n="feat.h">Tất cả những gì nó làm được</h2>
-          <p data-i18n="feat.p">Một trợ lý văn bản trong mọi ứng dụng trên Mac của bạn.</p>
-        </div>
-        <div class="grid">
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 11h7M4 16h5"/><path d="M13 16l3 3 5-6"/></svg></div><h3 data-i18n="f1.h">Sửa lỗi</h3><p data-i18n="f1.p">Sửa lỗi đánh máy, ngữ pháp và dấu câu mà không thay đổi ý nghĩa hay phong cách. Chỉ văn bản sạch, đúng - không viết lại, không dài dòng.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></div><h3 data-i18n="f2.h">Viết lại theo mọi phong cách</h3><p data-i18n="f2.p">Viết lại cùng ý nghĩa với giọng điệu bạn cần: thân thiện, chuyên nghiệp, ngắn, trang trọng và hơn thế. Thêm phong cách của riêng bạn, mỗi loại một phím tắt.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M10 5c-1 4-3.5 7-6 8.5M6 9c1 2 3 3.5 5 4.5"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg></div><h3 data-i18n="f3.h">Dịch · 100 ngôn ngữ</h3><p data-i18n="f3.p">Chế độ nội dòng thay thế phần chọn tại chỗ; chế độ cửa sổ hiển thị bản dịch mà không động tới bản gốc. Dịch tự nhiên, giữ giọng điệu.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></div><h3 data-i18n="f4.h">Sửa bố cục bàn phím</h3><p data-i18n="f4.p">Gõ nhầm bố cục - "ghbdtn" thay vì "привет"? TapFix phát hiện và chuyển văn bản sang đúng bố cục chỉ trong một thao tác, cả hai chiều.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg></div><h3 data-i18n="f5.h">Emoji</h3><p data-i18n="f5.p">Thêm emoji phù hợp để tin nhắn sống động hơn - mà không quá đà.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div><h3 data-i18n="f6.h">Cửa sổ trợ lý</h3><p data-i18n="f6.p">Một bảng trò chuyện riêng - đặt câu hỏi hoặc yêu cầu viết hay giải thích điều gì đó, mà không rời ứng dụng hiện tại. Có thể làm việc từ văn bản bạn chọn.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 11h8M8 15h5"/></svg></div><h3 data-i18n="f7.h">Lịch sử bảng nhớ tạm & ghi chú</h3><p data-i18n="f7.p">Giữ lịch sử sao chép để bạn dán thứ đã chép trước đó, cùng ghi chú đã ghim (mẫu, chữ ký) dùng lại chỉ với một cú nhấp.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/></svg></div><h3 data-i18n="f8.h">Nút nổi, phím tắt, thanh menu</h3><p data-i18n="f8.p">Kích hoạt từ nút nổi cạnh phần chọn, bảng nhanh tại con trỏ, phím tắt của bạn, hoặc biểu tượng thanh menu. Kèm chủ đề và cài đặt.</p></article>
-          <article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg></div><h3 data-i18n="layout.cardH">Bố cục riêng cho từng ứng dụng</h3><p data-i18n="layout.cardP">Chọn bố cục cho CapCut, Telegram, Mail hoặc ứng dụng bất kỳ. TapFixAI tự động đổi ngôn ngữ nhập.</p></article>
-        </div>
-      </div>
-    </section>
+  <section id="permissions">
+    <div class="wrap pair">
+      <div class="panel g lit rv end"><div><h2 data-i18n="perm.h">Lần mở đầu: quyền</h2><p class="lead" style="margin-top:18px" data-i18n="perm.p">macOS sẽ yêu cầu hai quyền để TapFix hoạt động trên mọi ứng dụng. Bạn cấp một lần.</p></div><a class="btn primary" href="/accessibility-disclosure" data-i18n="perm.cta">Thông báo trợ năng</a></div>
+      <div class="panel g rv"><div class="list"><div data-i18n="perm.l1"><strong>Trợ năng:</strong> cho phép TapFix đọc văn bản bạn chọn và dán kết quả đã sửa, viết lại hoặc dịch trở lại ứng dụng đang hoạt động.</div><div data-i18n="perm.l2"><strong>Giám sát nhập:</strong> cho phép phím tắt và nút nổi kích hoạt thao tác trong bất kỳ ứng dụng nào.</div><div data-i18n="perm.l3"><strong>Ở đâu:</strong> Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật → Trợ năng và Giám sát nhập.</div></div></div>
+    </div>
+  </section>
 
-    <section class="layout-feature" id="keyboard-layout-per-app">
-      <div class="wrap layout-showcase">
-        <div class="layout-copy">
-          <div class="badge"><span class="dot"></span><span data-i18n="layout.badge">Đã có trong TapFixAI</span></div>
-          <h2 data-i18n="layout.h">Bố cục phù hợp tự động được bật</h2>
-          <p data-i18n="layout.p">Gán ngôn ngữ nhập cho từng ứng dụng Mac: CapCut, Telegram, Mail, Safari, Slack, Ghi chú, Pages và nhiều ứng dụng khác. TapFixAI tự động bật bố cục macOS bạn chọn.</p>
-          <p data-i18n="layout.settings"><strong>Thiết lập:</strong> Cài đặt → Bố cục bàn phím → Bố cục theo ứng dụng. Bạn có thể bật, tắt, sửa hoặc xóa quy tắc.</p>
-          <div class="actions"><a class="btn primary" href="/vi/keyboard-layout-per-app" data-i18n="layout.more">Xem cách hoạt động</a></div>
-        </div>
-        <div class="layout-rules" aria-label="Keyboard layout rules by app">
-          <div class="layout-rule"><span>CapCut</span><span>English</span></div>
-          <div class="layout-rule"><span>Telegram</span><span data-i18n="layout.secondLanguage">Tiếng Tây Ban Nha</span></div>
-          <div class="layout-rule"><span>Mail</span><span data-i18n="layout.thirdLanguage">Tiếng Đức</span></div>
-        </div>
-      </div>
-    </section>
+  <section id="privacy">
+    <div class="wrap pair">
+      <div class="panel g lit rv end"><div><h2 data-i18n="priv.h">Quyền riêng tư</h2><p class="lead" style="margin-top:18px" data-i18n="priv.p">Thẳng thắn: thao tác AI chỉ chạy khi bạn yêu cầu. Đây chính xác là những gì rời khỏi Mac của bạn.</p></div><a class="btn primary" href="/privacy" data-i18n="priv.cta">Chính sách quyền riêng tư</a></div>
+      <div class="panel g rv"><div class="list"><div data-i18n="priv.l1"><strong>Xử lý AI:</strong> khi bạn kích hoạt một thao tác, văn bản được chọn sẽ gửi tới máy chủ <strong>api.tapfixai.app</strong> của chúng tôi để xử lý AI, và kết quả được trả về.</div><div data-i18n="priv.l2"><strong>Tính năng cục bộ:</strong> sửa bố cục bàn phím và lịch sử bảng nhớ tạm hoạt động trên thiết bị của bạn.</div><div data-i18n="priv.l3"><strong>Yêu cầu:</strong> macOS 14 trở lên, Apple Silicon (M1 trở về sau).</div></div></div>
+    </div>
+  </section>
 
-
-    <section id="install">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-i18n="inst.h">Cài đặt trong 3 bước</h2>
-          <p data-i18n="inst.p">Được Apple ký và công chứng - mở bằng nhấp đúp, không cảnh báo, không Terminal.</p>
-        </div>
-        <div class="steps">
-          <div class="step"><div class="n">1</div><h3 data-i18n="inst.s1h">Tải DMG</h3><p data-i18n="inst.s1p">Nhấp "Tải cho macOS" và mở tệp đã tải.</p></div>
-          <div class="step"><div class="n">2</div><h3 data-i18n="inst.s2h">Kéo vào Applications</h3><p data-i18n="inst.s2p">Kéo TapFix AI vào thư mục Applications.</p></div>
-          <div class="step"><div class="n">3</div><h3 data-i18n="inst.s3h">Mở</h3><p data-i18n="inst.s3p">Khởi chạy TapFix AI bằng nhấp đúp. Xong.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="permissions">
-      <div class="wrap twocol">
-        <div class="panel">
-          <h2 data-i18n="perm.h">Lần mở đầu: quyền</h2>
-          <p class="lead" data-i18n="perm.p">macOS sẽ yêu cầu hai quyền để TapFix hoạt động trên mọi ứng dụng. Bạn cấp một lần.</p>
-          <div class="actions">
-            <a class="btn primary" href="/accessibility-disclosure" data-i18n="perm.cta">Thông báo trợ năng</a>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="list">
-            <div data-i18n="perm.l1"><strong>Trợ năng:</strong> cho phép TapFix đọc văn bản bạn chọn và dán kết quả đã sửa, viết lại hoặc dịch trở lại ứng dụng đang hoạt động.</div>
-            <div data-i18n="perm.l2"><strong>Giám sát nhập:</strong> cho phép phím tắt và nút nổi kích hoạt thao tác trong bất kỳ ứng dụng nào.</div>
-            <div data-i18n="perm.l3"><strong>Ở đâu:</strong> Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật → Trợ năng và Giám sát nhập.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="install-update-uninstall">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-i18n="compliance.h">Cài đặt, cập nhật và gỡ TapFix AI</h2>
-          <p data-i18n="compliance.p">Thông tin chính thức về phần mềm desktop TapFix AI cho macOS.</p>
-        </div>
-        <div class="twocol">
-          <div class="panel">
-            <div class="list">
-              <div data-i18n="compliance.product"><strong>Sản phẩm:</strong> TapFix AI cho macOS</div>
+  <section id="install-update-uninstall">
+    <div class="wrap">
+      <div class="head"><h2 data-i18n="compliance.h">Cài đặt, cập nhật và gỡ TapFix AI</h2><p class="lead rv" data-i18n="compliance.p">Thông tin chính thức về phần mềm desktop TapFix AI cho macOS.</p></div>
+      <div class="pair">
+        <div class="panel g rv"><div class="list"><div data-i18n="compliance.product"><strong>Sản phẩm:</strong> TapFix AI cho macOS</div>
               <div data-i18n="compliance.developer"><strong>Nhà phát triển:</strong> TapFix AI</div>
               <div><strong data-i18n="compliance.websiteLabel">Website chính thức:</strong> <a href="https://tapfixai.app">https://tapfixai.app</a></div>
               <div><strong data-i18n="compliance.supportLabel">Hỗ trợ:</strong> <a href="mailto:support@tapfixai.app">support@tapfixai.app</a></div>
               <div data-i18n="compliance.requirements"><strong>Yêu cầu:</strong> macOS 14+, Apple Silicon M1+</div>
-              <div data-i18n="compliance.distribution"><strong>Phân phối:</strong> chỉ DMG chính thức đã được notarize từ tapfixai.app.</div>
-            </div>
-          </div>
-          <div class="panel">
-            <h3 data-i18n="compliance.uninstallH">Gỡ TapFix AI</h3>
-            <div class="list">
-              <div data-i18n="compliance.uninstall1">1. Thoát TapFix AI từ thanh menu.</div>
+              <div data-i18n="compliance.distribution"><strong>Phân phối:</strong> chỉ DMG chính thức đã được notarize từ tapfixai.app.</div></div></div>
+        <div class="panel g rv"><h3 data-i18n="compliance.uninstallH">Gỡ TapFix AI</h3><div class="list"><div data-i18n="compliance.uninstall1">1. Thoát TapFix AI từ thanh menu.</div>
               <div data-i18n="compliance.uninstall2">2. Mở Applications.</div>
               <div data-i18n="compliance.uninstall3">3. Kéo TapFix AI.app vào Trash.</div>
               <div data-i18n="compliance.uninstall4">4. Dọn Trash.</div>
               <div data-i18n="compliance.uninstall5">5. Nếu đã bật quyền Accessibility/Input Monitoring, bạn có thể gỡ trong System Settings → Privacy & Security.</div>
-              <div data-i18n="compliance.background"><strong>Thành phần nền:</strong> TapFix AI không cài phần mềm bên thứ ba đi kèm hoặc trình gỡ bên thứ ba riêng. Nếu bạn bật khởi chạy khi đăng nhập trong app, hãy tắt trước khi gỡ. Sau khi xóa TapFix AI.app, không cần công cụ dọn dẹp riêng.</div>
-            </div>
-          </div>
-        </div>
-        <div class="steps faq-grid">
-          <div class="step"><div class="n">?</div><h3 data-i18n="compliance.faq1h">TapFix AI có được Apple notarize không?</h3><p data-i18n="compliance.faq1p">Có. Ứng dụng macOS được Apple ký và notarize.</p></div>
-          <div class="step"><div class="n">?</div><h3 data-i18n="compliance.faq2h">Ứng dụng có cài phần mềm khác không?</h3><p data-i18n="compliance.faq2p">Không. TapFix AI không kèm trình cài đặt bên thứ ba.</p></div>
-          <div class="step"><div class="n">?</div><h3 data-i18n="compliance.faq3h">Tôi có thể gỡ bất cứ lúc nào không?</h3><p data-i18n="compliance.faq3p">Có. Dùng các bước gỡ ở trên bất cứ lúc nào.</p></div>
-          <div class="step"><div class="n">?</div><h3 data-i18n="compliance.faq4h">Thông tin dữ liệu/quyền riêng tư ở đâu?</h3><p><a href="/privacy" data-i18n="compliance.faq4p">Đọc Chính sách quyền riêng tư.</a></p></div>
-        </div>
+              <div data-i18n="compliance.background"><strong>Thành phần nền:</strong> TapFix AI không cài phần mềm bên thứ ba đi kèm hoặc trình gỡ bên thứ ba riêng. Nếu bạn bật khởi chạy khi đăng nhập trong app, hãy tắt trước khi gỡ. Sau khi xóa TapFix AI.app, không cần công cụ dọn dẹp riêng.</div></div></div>
       </div>
-    </section>
+      <div class="faq g rv"><details open><summary data-i18n="compliance.faq1h">TapFix AI có được Apple notarize không?</summary><p data-i18n="compliance.faq1p">Có. Ứng dụng macOS được Apple ký và notarize.</p></details><details><summary data-i18n="compliance.faq2h">Ứng dụng có cài phần mềm khác không?</summary><p data-i18n="compliance.faq2p">Không. TapFix AI không kèm trình cài đặt bên thứ ba.</p></details><details><summary data-i18n="compliance.faq3h">Tôi có thể gỡ bất cứ lúc nào không?</summary><p data-i18n="compliance.faq3p">Có. Dùng các bước gỡ ở trên bất cứ lúc nào.</p></details><details><summary data-i18n="compliance.faq4h">Thông tin dữ liệu/quyền riêng tư ở đâu?</summary><p><a href="/privacy" data-i18n="compliance.faq4p">Đọc Chính sách quyền riêng tư.</a></p></details></div>
+    </div>
+  </section>
 
-    <section id="privacy">
-      <div class="wrap twocol">
-        <div class="panel">
-          <h2 data-i18n="priv.h">Quyền riêng tư</h2>
-          <p class="lead" data-i18n="priv.p">Thẳng thắn: thao tác AI chỉ chạy khi bạn yêu cầu. Đây chính xác là những gì rời khỏi Mac của bạn.</p>
-          <div class="actions">
-            <a class="btn primary" href="/privacy" data-i18n="priv.cta">Chính sách quyền riêng tư</a>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="list">
-            <div data-i18n="priv.l1"><strong>Xử lý AI:</strong> khi bạn kích hoạt một thao tác, văn bản được chọn sẽ gửi tới máy chủ <strong>api.tapfixai.app</strong> của chúng tôi để xử lý AI, và kết quả được trả về.</div>
-            <div data-i18n="priv.l2"><strong>Tính năng cục bộ:</strong> sửa bố cục bàn phím và lịch sử bảng nhớ tạm hoạt động trên thiết bị của bạn.</div>
-            <div data-i18n="priv.l3"><strong>Yêu cầu:</strong> macOS 14 trở lên, Apple Silicon (M1 trở về sau).</div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <section id="download">
+    <div class="wrap"><div class="final g rv"><div class="halo"></div><h2 data-i18n="dl.h">Tải TapFix AI cho macOS</h2><p class="lead" data-i18n="dl.sub">Được Apple công chứng · macOS 14+ · Apple Silicon</p><div class="actions"><a class="btn primary" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="dl.cta">Tải cho macOS</a></div></div></div>
+  </section>
+</main>
+<footer><div class="wrap"><div class="foot"><div data-i18n="foot.copy">© 2026 TapFix AI Studio. Bảo lưu mọi quyền.</div><nav aria-label="Footer"><a href="/vi/" data-i18n="foot.keyboard">Bàn phím</a><a href="/vi/mac" data-i18n="foot.mac">Mac</a><a href="/vi/mac#pricing" data-i18n="foot.pricing">Giá</a><a href="/vi/support" data-i18n="foot.support">Hỗ trợ</a><a href="/privacy" data-i18n="foot.privacy">Chính sách quyền riêng tư</a><a href="/terms" data-i18n="foot.terms">Điều khoản</a><a href="/refunds" data-i18n="foot.refunds">Hoàn tiền</a><a href="/vi/delete-data" data-i18n="foot.delete">Xóa dữ liệu</a><a href="/accessibility-disclosure" data-i18n="foot.acc">Trợ năng</a></nav></div></div></footer>
 
-    <section id="download">
-      <div class="wrap">
-        <div class="cta">
-          <h2 data-i18n="dl.h">Tải TapFix AI cho macOS</h2>
-          <p class="sub" data-i18n="dl.sub">Được Apple công chứng · macOS 14+ · Apple Silicon</p>
-          <a class="btn primary" href="/downloads/TapFixAI-macOS-1.0.15.dmg" data-i18n="dl.cta">Tải cho macOS</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-  <div class="wrap foot">
-    <div data-i18n="foot.copy">© 2026 TapFix AI Studio. Bảo lưu mọi quyền.</div>
-    <nav class="foot-links" aria-label="Footer"><a href="/vi/" data-i18n="foot.keyboard">Bàn phím</a><a href="/vi/mac" data-i18n="foot.mac">Mac</a><a href="/vi/mac#pricing" data-i18n="foot.pricing">Giá</a><a href="/vi/support" data-i18n="foot.support">Hỗ trợ</a><a href="/privacy" data-i18n="foot.privacy">Chính sách quyền riêng tư</a><a href="/terms" data-i18n="foot.terms">Điều khoản</a><a href="/refunds" data-i18n="foot.refunds">Hoàn tiền</a><a href="/vi/delete-data" data-i18n="foot.delete">Xóa dữ liệu</a><a href="/accessibility-disclosure" data-i18n="foot.acc">Trợ năng</a></nav>
-  </div>
-</footer>
-
-  <script>window.TF_I18N="/i18n-mac.json";</script>
+<script>window.TF_I18N="/i18n-mac.json";</script>
   <script>
     (function () {
       const PLANS_URL = "https://api.tapfixai.app/macos/billing/plans";
@@ -692,7 +320,8 @@ h1{letter-spacing:-.032em}h2{letter-spacing:-.022em}h3{letter-spacing:-.012em}.l
       });
     }());
   </script>
-  <script>window.TF_STATIC=true;window.TF_LANG="vi";window.TF_PAGE="mac.html";window.TF_AVAIL=["en", "ru", "es", "pt", "fr", "de", "it", "nl", "pl", "uk", "tr", "id", "vi", "th", "zh", "ja", "ko", "hi", "ar", "fa"];</script>
-<script src="/i18n.js?v=4"></script><script src="/motion.js?v=5" defer></script>
+<script type="application/json" id="demo">{"on":"Đang hoạt động","hint":"Tin nhắn","fix":["Lan",["Bạn đâu rồi? Cả nhóm có mặt đủ rồi","Bàn cạnh cửa sổ, đang đợi bạn"],"chào 10 phtú nữa mnih tới","Chào! 10 phút nữa mình tới"],"style":["Minh",["Mai bạn vào ca sớm hơn được không?"],"mai không được để hôm khác nhé","Rất tiếc, mai tôi không thể vào ca sớm hơn. Tôi có thể đề xuất một ngày khác trong tuần này."],"reply":["Hoa",["Chào bạn! Thứ Bảy bạn đến sinh nhật Nam không? 🎉"],"","Chắc chắn rồi, mình sẽ đến! Mấy giờ tụ họp vậy? Mình mang quà và bánh kem nhé 🎂"],"tr":["Mike",["Hey! Are you free tomorrow evening?"],"Ok! 7 giờ gặp ở quán cà phê nhé","Sure! Let's meet at 7 by the cafe"],"clip":["Shipper",["Bạn cho mình xin địa chỉ chính xác và số điện thoại để giao hàng nhé?"],"","25 Lê Lợi, Quận 1, TP.HCM"],"calc":["(5250+3780)×1,1÷4=2483,25"],"lang":"vi","ios":"vi"}</script>
+<script>window.TF_STATIC=true;window.TF_LANG="vi";window.TF_PAGE="mac.html";window.TF_AVAIL=["en", "ru", "es", "pt", "fr", "de", "it", "nl", "pl", "uk", "tr", "id", "vi", "th", "zh", "ja", "ko", "hi", "ar", "fa"];</script>
+<script src="/i18n.js?v=4"></script><script src="/site.js?v=1" defer></script>
 </body>
 </html>

@@ -1,0 +1,586 @@
+{
+ "styles": {
+  "en": [
+   "Friendly",
+   "Professional",
+   "Short",
+   "Detailed",
+   "With humor",
+   "Formal",
+   "Casual",
+   "Supportive",
+   "Expert",
+   "Social"
+  ],
+  "ru": [
+   "Дружелюбно",
+   "Профессионально",
+   "Кратко",
+   "Подробно",
+   "С юмором",
+   "Официально",
+   "Неформально",
+   "Поддержка",
+   "Эксперт",
+   "Соцсети"
+  ],
+  "es": [
+   "Amable",
+   "Profesional",
+   "Breve",
+   "Detallado",
+   "Con humor",
+   "Formal",
+   "Informal",
+   "De apoyo",
+   "Experto",
+   "Redes sociales"
+  ],
+  "pt": [
+   "Amigável",
+   "Profissional",
+   "Curto",
+   "Detalhado",
+   "Com humor",
+   "Formal",
+   "Casual",
+   "Apoio",
+   "Especialista",
+   "Redes sociais"
+  ],
+  "fr": [
+   "Amical",
+   "Professionnel",
+   "Court",
+   "Détaillé",
+   "Avec humour",
+   "Formel",
+   "Décontracté",
+   "Bienveillant",
+   "Expert",
+   "Réseaux sociaux"
+  ],
+  "de": [
+   "Freundlich",
+   "Professionell",
+   "Kurz",
+   "Ausführlich",
+   "Mit Humor",
+   "Förmlich",
+   "Locker",
+   "Unterstützend",
+   "Experte",
+   "Social Media"
+  ],
+  "it": [
+   "Amichevole",
+   "Professionale",
+   "Breve",
+   "Dettagliato",
+   "Con umorismo",
+   "Formale",
+   "Informale",
+   "Di supporto",
+   "Esperto",
+   "Social"
+  ],
+  "nl": [
+   "Vriendelijk",
+   "Professioneel",
+   "Kort",
+   "Uitgebreid",
+   "Met humor",
+   "Formeel",
+   "Informeel",
+   "Ondersteunend",
+   "Expert",
+   "Social media"
+  ],
+  "pl": [
+   "Przyjaźnie",
+   "Profesjonalnie",
+   "Krótko",
+   "Szczegółowo",
+   "Z humorem",
+   "Formalnie",
+   "Na luzie",
+   "Ze wsparciem",
+   "Ekspert",
+   "Social media"
+  ],
+  "uk": [
+   "Дружньо",
+   "Професійно",
+   "Коротко",
+   "Детально",
+   "З гумором",
+   "Офіційно",
+   "Неформально",
+   "Підтримка",
+   "Експерт",
+   "Соцмережі"
+  ],
+  "tr": [
+   "Samimi",
+   "Profesyonel",
+   "Kısa",
+   "Ayrıntılı",
+   "Esprili",
+   "Resmî",
+   "Gündelik",
+   "Destekleyici",
+   "Uzman",
+   "Sosyal medya"
+  ],
+  "id": [
+   "Ramah",
+   "Profesional",
+   "Singkat",
+   "Detail",
+   "Dengan humor",
+   "Formal",
+   "Santai",
+   "Mendukung",
+   "Ahli",
+   "Media sosial"
+  ],
+  "vi": [
+   "Thân thiện",
+   "Chuyên nghiệp",
+   "Ngắn gọn",
+   "Chi tiết",
+   "Hài hước",
+   "Trang trọng",
+   "Thoải mái",
+   "Động viên",
+   "Chuyên gia",
+   "Mạng xã hội"
+  ],
+  "th": [
+   "เป็นมิตร",
+   "มืออาชีพ",
+   "สั้น",
+   "ละเอียด",
+   "มีอารมณ์ขัน",
+   "ทางการ",
+   "เป็นกันเอง",
+   "ให้กำลังใจ",
+   "ผู้เชี่ยวชาญ",
+   "โซเชียล"
+  ],
+  "zh": [
+   "友好",
+   "专业",
+   "简短",
+   "详细",
+   "幽默",
+   "正式",
+   "随意",
+   "支持",
+   "专家",
+   "社交"
+  ],
+  "ja": [
+   "フレンドリー",
+   "プロフェッショナル",
+   "短く",
+   "詳しく",
+   "ユーモア",
+   "フォーマル",
+   "カジュアル",
+   "励まし",
+   "専門家",
+   "SNS"
+  ],
+  "ko": [
+   "친근하게",
+   "전문적으로",
+   "짧게",
+   "자세히",
+   "유머 있게",
+   "격식 있게",
+   "편하게",
+   "응원",
+   "전문가",
+   "소셜"
+  ],
+  "hi": [
+   "दोस्ताना",
+   "पेशेवर",
+   "छोटा",
+   "विस्तृत",
+   "मज़ाकिया",
+   "औपचारिक",
+   "अनौपचारिक",
+   "सहायक",
+   "विशेषज्ञ",
+   "सोशल"
+  ],
+  "ar": [
+   "ودّي",
+   "احترافي",
+   "قصير",
+   "مفصّل",
+   "فكاهي",
+   "رسمي",
+   "عفوي",
+   "داعم",
+   "خبير",
+   "اجتماعي"
+  ],
+  "fa": [
+   "دوستانه",
+   "حرفه‌ای",
+   "کوتاه",
+   "مفصل",
+   "شوخ",
+   "رسمی",
+   "خودمانی",
+   "حمایتی",
+   "کارشناس",
+   "شبکه اجتماعی"
+  ]
+ },
+ "clips": {
+  "en": [
+   "25 Oak Street, Apt 3, gate code 1478",
+   "+1 (415) 555-0137",
+   "https://maps.app/tapfix-cafe",
+   "Order number: 48213"
+  ],
+  "ru": [
+   "ул. Ленина, 25, подъезд 3, код 1478",
+   "+7 912 345-67-89",
+   "https://maps.app/tapfix-cafe",
+   "Номер заказа: 48213"
+  ],
+  "es": [
+   "C/ Mayor, 25, portal 3, 2º B",
+   "+34 612 345 678",
+   "https://maps.app/tapfix-cafe",
+   "Número de pedido: 48213"
+  ],
+  "pt": [
+   "Rua das Flores, 25, apto 3, São Paulo",
+   "+55 11 91234-5678",
+   "https://maps.app/tapfix-cafe",
+   "Número do pedido: 48213"
+  ],
+  "fr": [
+   "25 rue des Lilas, bât. 3, code 1478",
+   "+33 6 12 34 56 78",
+   "https://maps.app/tapfix-cafe",
+   "Numéro de commande : 48213"
+  ],
+  "de": [
+   "Lindenstr. 25, Eingang 3, Code 1478",
+   "+49 151 2345 6789",
+   "https://maps.app/tapfix-cafe",
+   "Bestellnummer: 48213"
+  ],
+  "it": [
+   "Via Roma 25, scala B, int. 3, Milano",
+   "+39 345 678 9012",
+   "https://maps.app/tapfix-cafe",
+   "Numero ordine: 48213"
+  ],
+  "nl": [
+   "Kerkstraat 25, 3 hoog, 1017 AB Amsterdam",
+   "+31 6 1234 5678",
+   "https://maps.app/tapfix-cafe",
+   "Bestelnummer: 48213"
+  ],
+  "pl": [
+   "ul. Długa 25/3, 00-238 Warszawa",
+   "+48 512 345 678",
+   "https://maps.app/tapfix-cafe",
+   "Numer zamówienia: 48213"
+  ],
+  "uk": [
+   "вул. Шевченка, 25, кв. 3, код 1478",
+   "+380 67 123 45 67",
+   "https://maps.app/tapfix-cafe",
+   "Номер замовлення: 48213"
+  ],
+  "tr": [
+   "Atatürk Cad. No: 25 D: 3, Kadıköy",
+   "+90 532 123 45 67",
+   "https://maps.app/tapfix-cafe",
+   "Sipariş numarası: 48213"
+  ],
+  "id": [
+   "Jl. Merdeka No. 25, Blok C3, Bandung",
+   "+62 812-3456-7890",
+   "https://maps.app/tapfix-cafe",
+   "Nomor pesanan: 48213"
+  ],
+  "vi": [
+   "25 Lê Lợi, Quận 1, TP.HCM",
+   "+84 90 123 45 67",
+   "https://maps.app/tapfix-cafe",
+   "Mã đơn hàng: 48213"
+  ],
+  "th": [
+   "25 ถ.สุขุมวิท แขวงคลองเตย",
+   "+66 81 234 5678",
+   "https://maps.app/tapfix-cafe",
+   "หมายเลขคำสั่งซื้อ: 48213"
+  ],
+  "zh": [
+   "朝阳区建国路25号3单元",
+   "+86 138 1234 5678",
+   "https://maps.app/tapfix-cafe",
+   "订单号：48213"
+  ],
+  "ja": [
+   "東京都渋谷区神南1-2-3 ハイツ301",
+   "+81 90-1234-5678",
+   "https://maps.app/tapfix-cafe",
+   "注文番号: 48213"
+  ],
+  "ko": [
+   "서울시 강남구 테헤란로 25, 301호",
+   "+82 10-1234-5678",
+   "https://maps.app/tapfix-cafe",
+   "주문번호: 48213"
+  ],
+  "hi": [
+   "फ़्लैट 3, 25 गांधी रोड, पुणे 411001",
+   "+91 98765 43210",
+   "https://maps.app/tapfix-cafe",
+   "ऑर्डर नंबर: 48213"
+  ],
+  "ar": [
+   "شارع الملك فهد 25، شقة 3",
+   "+966 50 123 4567",
+   "https://maps.app/tapfix-cafe",
+   "رقم الطلب: 48213"
+  ],
+  "fa": [
+   "خیابان ولیعصر، پلاک 25، واحد 3",
+   "+98 912 345 6789",
+   "https://maps.app/tapfix-cafe",
+   "شماره سفارش: 48213"
+  ]
+ },
+ "looks": [
+  "accent",
+  "glass",
+  "capsule",
+  "clean"
+ ],
+ "glide": {
+  "en": [
+   [
+    [
+     433,
+     247
+    ],
+    [
+     194,
+     139
+    ],
+    [
+     656,
+     247
+    ],
+    [
+     690,
+     225
+    ],
+    [
+     656,
+     247
+    ],
+    [
+     640,
+     139
+    ]
+   ],
+   "hello"
+  ],
+  "ru": [
+   [
+    [
+     311,
+     247
+    ],
+    [
+     380,
+     247
+    ],
+    [
+     380,
+     348
+    ],
+    [
+     174,
+     247
+    ],
+    [
+     311,
+     139
+    ],
+    [
+     449,
+     348
+    ]
+   ],
+   "привет"
+  ]
+ },
+ "pred": {
+  "en": [
+   [
+    "see you to",
+    [
+     "tomorrow",
+     "tonight",
+     "today"
+    ]
+   ]
+  ],
+  "ru": [
+   [
+    "увидимся за",
+    [
+     "завтра",
+     "заранее",
+     "заодно"
+    ]
+   ]
+  ],
+  "es": [
+   [
+    "nos vemos ma",
+    [
+     "mañana",
+     "martes",
+     "más"
+    ]
+   ]
+  ],
+  "pt": [
+   [
+    "até ama",
+    [
+     "amanhã",
+     "amanhecer",
+     "amável"
+    ]
+   ]
+  ],
+  "fr": [
+   [
+    "à dem",
+    [
+     "demain",
+     "demande",
+     "demi"
+    ]
+   ]
+  ],
+  "de": [
+   [
+    "bis mor",
+    [
+     "morgen",
+     "morgens",
+     "Moritz"
+    ]
+   ]
+  ],
+  "it": [
+   [
+    "a dom",
+    [
+     "domani",
+     "domenica",
+     "domanda"
+    ]
+   ]
+  ],
+  "nl": [
+   [
+    "tot mor",
+    [
+     "morgen",
+     "morgenochtend",
+     "morgens"
+    ]
+   ]
+  ],
+  "pl": [
+   [
+    "do jut",
+    [
+     "jutra",
+     "jutro",
+     "jutrzejszy"
+    ]
+   ]
+  ],
+  "uk": [
+   [
+    "до зав",
+    [
+     "завтра",
+     "завжди",
+     "завдання"
+    ]
+   ]
+  ],
+  "tr": [
+   [
+    "yarın gör",
+    [
+     "görüşürüz",
+     "görüşelim",
+     "görürüm"
+    ]
+   ]
+  ],
+  "id": [
+   [
+    "sampai be",
+    [
+     "besok",
+     "bertemu",
+     "berikutnya"
+    ]
+   ]
+  ],
+  "vi": [
+   [
+    "hẹn gặp ng",
+    [
+     "ngày mai",
+     "ngay",
+     "người"
+    ]
+   ]
+  ]
+ },
+ "seo": {
+  "ai-keyboard.html": [
+   "reply,fix,style,tr",
+   ""
+  ],
+  "android-keyboard.html": [
+   "fix,style,clip",
+   "android"
+  ],
+  "grammar-keyboard.html": [
+   "fix",
+   ""
+  ],
+  "translate-keyboard.html": [
+   "tr",
+   ""
+  ],
+  "rewrite-keyboard.html": [
+   "style",
+   ""
+  ]
+ }
+}
