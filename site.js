@@ -76,7 +76,7 @@ if(nav){
     var t2=b.dataset.t||guessed, will=t2?t2==="dark":sysDark.matches; buzz(8);
     if(d.startViewTransition&&!still&&will!==was){ // the new theme opens like a drop from the button
       var q=b.getBoundingClientRect(); root.style.setProperty("--ox",q.left+q.width/2+"px"); root.style.setProperty("--oy",q.top+q.height/2+"px"); root.dataset.swap=""; nav.style.viewTransitionName="none";
-      var v=swapping=d.startViewTransition(set); v.finished.finally(function(){if(swapping!==v) return; swapping=null; delete root.dataset.swap; nav.style.viewTransitionName="";});
+      var v=swapping=d.startViewTransition(set); v.ready.catch(function(){}); v.finished.finally(function(){if(swapping!==v) return; swapping=null; delete root.dataset.swap; nav.style.viewTransitionName="";});
     } else set();
   });
 }
