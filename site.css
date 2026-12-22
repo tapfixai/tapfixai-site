@@ -149,7 +149,7 @@ h3{font-size:clamp(21px,2vw,26px);line-height:1.18;letter-spacing:-.025em}
 
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;min-height:min(100svh,980px);padding:112px 0 56px}
-.hero .copy{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.hero .copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 .hero .lead{max-width:520px}
 .hero .note{font-size:14.5px;color:var(--faint);max-width:460px}
 
@@ -258,7 +258,7 @@ section+section{padding-top:0}
 .kick{align-self:flex-start;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--link);background:color-mix(in srgb,var(--b1) 13%,transparent)}
 .stp p{color:var(--muted);font-size:19px;max-width:470px}
 .ticks{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:13px}
-.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.ticks li{text-align:start;display:flex;gap:12px;align-items:flex-start;font-size:17px}
 .ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 12.5l3.4 3.4L17 9'/></svg>") center/100%,var(--brand)}
 .stp .mini{display:none}
 
@@ -336,12 +336,13 @@ section+section{padding-top:0}
 .col{display:flex;flex-direction:column;align-items:center;gap:16px}
 
 /* ---------- mac scene ---------- */
-.mac{position:relative;height:560px;display:grid;place-items:center}
+.mac{position:relative;height:560px;display:grid;place-items:center;--pw:264px;--pk:23.8%}
 .mac .win{justify-self:start}
 .win{position:relative;width:min(470px,84%);border-radius:18px;overflow:hidden;z-index:2;background:var(--glass-solid);box-shadow:0 0 0 1px var(--line),0 50px 100px -40px rgba(10,12,50,.55)}
 .bar{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted);font-weight:560}
 .bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840;margin-inline-end:8px}
 .body{padding:28px 30px 34px;display:grid;gap:16px;font-size:19px;line-height:1.5;min-height:230px;align-content:start}
+.mac .body{padding-inline-end:calc(var(--pw) + 16px - var(--pk))} /* the panel never lies on the text */
 .body .mut{color:var(--muted)}
 .sel{border-radius:5px;padding:1px 3px;margin:-1px -3px;transition:background .5s,box-shadow .5s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .sel.pick{background:color-mix(in srgb,var(--b1) 28%,transparent)}
@@ -367,8 +368,9 @@ section+section{padding-top:0}
 .flip .key{min-width:46px;height:54px;padding:0;font-size:22px;transition:transform .6s var(--ease)}
 .flip .key.turn{animation:turnk .6s var(--ease)}
 @keyframes turnk{50%{transform:rotateX(90deg)}}
-.stack{position:relative;width:min(270px,80%);height:150px}
-.stack div{position:absolute;inset-inline:0;top:44px;padding:15px 18px;border-radius:17px;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .8s var(--ease),opacity .6s;transform:translateY(calc(var(--k)*-17px)) scale(calc(1 - var(--k)*.06));opacity:calc(1 - var(--k)*.26);z-index:calc(9 - var(--k))}
+.stack{position:relative;width:min(316px,88%);height:104px}
+.stack div:not(.top){color:transparent}.stack .top{color:var(--text)}
+.stack div{position:absolute;inset-inline:0;top:42px;background:var(--glass-solid);padding:15px 18px;border-radius:17px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .8s var(--ease),opacity .6s,color .3s;transform:translateY(calc(var(--k)*-17px)) scale(calc(1 - var(--k)*.06));opacity:calc(1 - var(--k)*.26);z-index:calc(9 - var(--k))}
 .ask{width:min(300px,84%);padding:20px;border-radius:24px;display:grid;gap:12px;font-size:16px}
 .ask p{padding:11px 15px;border-radius:18px;background:var(--well);justify-self:start}
 .ask p.me{justify-self:end;color:#fff;background:var(--brand)}
@@ -377,6 +379,7 @@ section+section{padding-top:0}
 
 /* layout per app */
 .split{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;padding:56px;align-items:center;overflow:hidden}
+.split>*{min-width:0}
 .split .copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .split h2{font-size:clamp(32px,3.9vw,54px)}
 .split p{color:var(--muted)}
@@ -433,8 +436,9 @@ section+section{padding-top:0}
 [dir=rtl] .promo{padding:56px 56px 0 0}
 .promo .copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding-bottom:56px}
 .promo .lead{font-size:18px}
-.promo .mac{height:430px;align-self:end;place-items:end center}
+.promo .mac{--pw:220px;--pk:15.5%;height:430px;align-self:end;place-items:end center}
 .promo .win{width:84%;border-radius:18px 18px 0 0;align-self:end}
+.promo .body{padding-bottom:108px} /* room for the shortcut keys under the text */
 .promo .qp{height:400px;top:6px;inset-inline-end:3%}
 .final{text-align:center;padding:92px 32px;overflow:hidden}
 .final .halo{position:absolute;inset:auto 5% -75%;height:130%;border-radius:50%;opacity:var(--glow);background:radial-gradient(closest-side,#6f6ff6,#3f97fa55 55%,transparent);z-index:-1}
@@ -564,9 +568,10 @@ body>footer{padding:40px 0 60px;font-size:14px;color:var(--faint)}
   :root{--r1:30px}
   .split,.promo,[dir=rtl] .promo{padding:34px 24px}
   .panel,.plan,.step,.cards .card{padding:28px 24px}.list.box,.faq{padding:22px 24px}.faq{padding-block:6px}
-  .mac{height:430px}.stage:has(.mac){height:430px}.mac .win{width:100%;align-self:start}.body{font-size:17px;padding:20px 20px 26px;min-height:200px}
-  .mac .qp{height:350px;top:auto;bottom:0;inset-inline-end:4%}.mac .keys{bottom:40px;inset-inline-start:0}.key{min-width:48px;height:50px;font-size:17px}
-  .promo .mac{height:370px}.promo .win{margin:0;width:100%}.promo .qp{height:300px}
+  /* phones: text on top, keys and the panel under it, the panel is cropped by the window edge */
+  .mac,.promo .mac,.stage:has(.mac){height:auto}.mac{width:100%;clip-path:inset(-60px -60px 0)}.mac .win,.promo .win{margin:0;width:100%;align-self:start}
+  .body{font-size:17px;padding:20px 20px 26px;min-height:200px}.mac .body,.promo .body{padding:20px 20px 206px}
+  .mac .qp,.promo .qp{height:330px;top:calc(100% - 192px);inset-inline-end:18px}.mac .keys{bottom:66px;inset-inline-start:20px}.key{min-width:48px;height:50px;font-size:17px}
   .final{padding:64px 22px}
   .docpage main{padding:108px 0 70px}
   .foot{flex-direction:column}
@@ -587,4 +592,21 @@ body>footer{padding:40px 0 60px;font-size:14px;color:var(--faint)}
   .js .rv,.w{opacity:1!important;transform:none!important;filter:none!important}
   html{scroll-behavior:auto}
   .glide .auto{stroke-dashoffset:0}.gw{opacity:1}
+}
+@media(max-width:380px){
+  .split h2{font-size:27px;hyphens:auto}.stack div{font-size:13.5px;padding-inline:14px}
+  .split,[dir=rtl] .split{padding:28px 16px}.split .btn{white-space:normal;text-align:center;height:auto;min-height:52px;padding-block:12px}
+  .app{padding:12px;gap:10px;font-size:16px}.app i{width:36px;height:36px;border-radius:11px}.app em{font-size:13.5px;padding:6px 10px}
+}
+/* nothing inside a tile may be wider than the tile */
+.vis>*{max-width:100%}.vis:has(>.col){grid-template-columns:minmax(0,1fr)}
+.vis .col{min-width:0;padding-inline:12px;box-sizing:border-box}.vis .col .line-in{width:min(330px,100%);min-width:0;box-sizing:border-box}
+.sug{flex-wrap:wrap;justify-content:center;max-width:100%}
+.vis .flip{width:100%;box-sizing:border-box;padding-inline:14px;justify-content:center}.vis .flip .key{flex:0 1 46px;min-width:0}
+@media(max-width:720px){ /* tables become cards: nothing to scroll sideways */
+  .tw{overflow:visible}.tw table,.tw tbody,.tw tr,.tw td{display:block;width:auto;min-width:0}.tw table{min-width:0!important}
+  .tw tr:has(th){display:none}.tw tr{padding:18px 0;border-bottom:1px solid var(--line)}.tw tr:last-child{border-bottom:0}
+  .tw td{padding:0 0 10px!important;border:0!important}.tw td:last-child{padding-bottom:0!important}
+  .tw td:first-child{font-weight:600;color:var(--text)}
+  .tw td:not(:first-child)::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--faint);margin-bottom:2px}
 }

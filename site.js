@@ -44,7 +44,7 @@ if(nav&&nr){
   var move=function(a){ if(!a){blob.style.opacity=0;return;} blob.style.opacity=1; blob.style.width=a.offsetWidth+"px"; blob.style.transform="translateX("+a.offsetLeft+"px)"; };
   move(cur); as.forEach(function(a){a.addEventListener("pointerenter",function(){move(a);});});
   links.addEventListener("pointerleave",function(){move(cur);});
-  addEventListener("resize",function(){move(cur);}); addEventListener("load",function(){move(cur);});
+  addEventListener("resize",function(){requestAnimationFrame(function(){move(cur);});}); addEventListener("load",function(){move(cur);});
 }
 
 /* ============ back to top, with a ring that shows reading progress ============ */
@@ -309,7 +309,7 @@ $$(".glide").forEach(function(g){
   g.addEventListener("pointerup",function(){end(true);}); g.addEventListener("pointercancel",function(){end(false);});
   g.addEventListener("dragstart",function(e){e.preventDefault();});
 });
-$$(".stack").forEach(function(s){var a=[].slice.call(s.children); function lay(){a.forEach(function(x,i){x.style.setProperty("--k",Math.min(i,3)); x.style.opacity=i>2?0:"";});} lay(); loop(s,async function(c){await c.wait(2100); a.push(a.shift()); lay();});});
+$$(".stack").forEach(function(s){var a=[].slice.call(s.children); function lay(){a.forEach(function(x,i){x.style.setProperty("--k",Math.min(i,3)); x.style.opacity=i>2?0:""; x.classList.toggle("top",!i);});} lay(); loop(s,async function(c){await c.wait(2100); a.push(a.shift()); lay();});});
 $$("[data-cycle]").forEach(function(s){var a=[].slice.call(s.children), i=0; a[0]&&a[0].classList.add("on"); loop(s,async function(c){await c.wait(+s.dataset.cycle); a[i].classList.remove("on"); i=(i+1)%a.length; a[i].classList.add("on");});});
 $$(".hello").forEach(function(h){var a=h.dataset.t.split("|"), i=0; h.innerHTML="<span>"+a[0]+"</span>"; loop(h,async function(c){await c.wait(1300); i=(i+1)%a.length; h.innerHTML='<span class="'+(i%2?"grad":"")+'" dir="auto">'+a[i]+"</span>";});});
 $$(".flip").forEach(function(f){var a=f.dataset.a.split(""), b=f.dataset.b.split(""), on=false; f.innerHTML=a.map(function(x){return '<span class="key g">'+x+"</span>";}).join(""); var k=$$(".key",f);
