@@ -12,4 +12,4 @@
 .tide .t{min-height:520px}
 .tide .peek{width:min(290px,80%);height:auto;border-radius:34px 34px 0 0;align-self:start;margin-top:26px;box-shadow:0 0 0 6px #0b0b10,0 0 0 7px var(--line),0 30px 60px -20px rgba(6,30,60,.6)}
 .tide .vis{place-items:start center}
-@media(max-width:600px){.tide .ph.day{--w:min(280px,72vw)}.tide .t{min-height:460px}.tide .stage{height:calc(min(280px,72vw)*2.13 + 10px)}}
+@media(max-width:600px){.tide .ph.day{--w:min(280px,72vw)}.tide .t{min-height:0}.tide .vis{flex:none;height:340px}.tide .stage{height:calc(min(280px,72vw)*2.13 + 10px)}}
