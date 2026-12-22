@@ -46,6 +46,12 @@ if(nav&&nr){
   addEventListener("resize",function(){move(cur);}); addEventListener("load",function(){move(cur);});
 }
 
+/* ============ back to top, with a ring that shows reading progress ============ */
+var up=el("button","up g",'<svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" pathLength="1"/></svg>'+svg('<path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/>',2.3));
+up.type="button"; up.setAttribute("aria-label",{ru:"Наверх",uk:"Нагору",es:"Volver arriba",de:"Nach oben",fr:"Haut de page",it:"Torna su",pt:"Voltar ao topo"}[root.lang]||"Back to top"); up.tabIndex=-1;
+d.body.appendChild(up);
+up.addEventListener("click",function(){scrollTo({top:0,behavior:still?"auto":"smooth"}); up.blur();});
+
 /* ============ words come into focus ============ */
 $$("h1,h2,.stp h3").forEach(function(h){
   if(h.closest(".doc")) return;
@@ -86,6 +92,7 @@ function frame(){
   tick=false; var y=scrollY;
   if(!still){ root.style.setProperty("--ang",(120+y*0.09)%360+"deg"); root.style.setProperty("--sy",(-y*0.05).toFixed(1)); }
   if(nav&&!nav.classList.contains("open")) nav.classList.toggle("away",y>last+2&&y>420);
+  var pr=y/Math.max(1,root.scrollHeight-innerHeight), sh=y>innerHeight*.8; up.style.setProperty("--p",pr.toFixed(4)); if(sh!==up._on){up._on=sh; up.classList.toggle("on",sh); up.tabIndex=sh?0:-1;}
   if(read) read.style.setProperty("--p",y/Math.max(1,root.scrollHeight-innerHeight));
   if(Math.abs(y-last)>2) last=y;
 }
