@@ -164,6 +164,9 @@ var ICON={send:svg('<path d="M4 12l16-8-6 16-3-7z"/>',2.2),ok:svg('<path d="M5 1
 var AT={android:{fix:[.07,.08],style:[.51,.08],reply:[.51,.08],tr:[.617,.08],clip:[.717,.08],inStyle:[.75,.875],inReply:[.75,.89],inTr:[.175,.41],inClip:[.4,.26]},
         ios:{fix:[.095,.07],style:[.64,.07],reply:[.64,.07],tr:[.765,.07],clip:[.9,.07],inStyle:[.74,.36],inReply:[.74,.36],inTr:[.17,.1],inClip:[.4,.18]}};
 var RATIO={android:{kb:552/760,style:844/760,reply:955/760,tr:552/760,clip:754/760},ios:{kb:629/760,style:996/760,reply:996/760,tr:1064/760,clip:1064/760}};
+// Thai has one more row of keys, so its panels are taller: [height now, height the tap points were measured on]
+var PANEL={}; if(DEMO&&DEMO.lang==="th") PANEL={android:{kb:612,style:903,reply:1014,tr:612},ios:{kb:730,tr:1166,clip:1166}};
+var BASE=JSON.parse(JSON.stringify(RATIO)); for(var po in PANEL) for(var pn in PANEL[po]) RATIO[po][pn]=PANEL[po][pn]/760;
 var AV={fix:"#ff8a3d",style:"#6b6cf6",reply:"#f0559a",tr:"#22b573",clip:"#f2a516"};
 
 function Phone(os){
@@ -184,7 +187,7 @@ Phone.prototype={
   put:function(t,morph){this.txt.className="txt"; this.txt.dir="auto"; if(!morph||RTL){this.txt.textContent=t;return;}
     this.txt.innerHTML=t.split(/(\s+)/).map(function(w,i){return /^\s+$/.test(w)?" ":'<span class="f" style="--i:'+i/2+'">'+esc(w)+'</span>';}).join("");},
   type:async function(c,t){this.txt.className="txt typing"; this.txt.textContent=""; var a=Array.from(t); for(var i=0;i<a.length;i++){this.txt.textContent+=a[i]; await c.wait(a[i]===" "?85:34+Math.random()*46);} this.txt.classList.remove("typing");},
-  tap:async function(c,p){var a=AT[this.os][p], r=el("i","tapd"); r.style.left=a[0]*100+"%"; r.style.top="calc(var(--w)*.948*"+(a[1]*RATIO[this.os][this.now]).toFixed(4)+")"; this.kb.appendChild(r); setTimeout(function(){r.remove();},720); await c.wait(380);},
+  tap:async function(c,p){var a=AT[this.os][p], r=el("i","tapd"); r.style.left=a[0]*100+"%"; r.style.top="calc(var(--w)*.948*"+(a[1]*BASE[this.os][this.now]+(a[1]>.5?RATIO[this.os][this.now]-BASE[this.os][this.now]:0)).toFixed(4)+")"; this.kb.appendChild(r); setTimeout(function(){r.remove();},720); await c.wait(380);},
   post:async function(c,t){var s=$(".send",this.box); s.classList.add("hit"); await c.wait(170); s.classList.remove("hit"); this.clear(); this.say(t,true);},
   /* a finished frame, for people who prefer no motion and for the phone at the back */
   freeze:function(s){this.head(s); this.msgs.innerHTML=""; var D=DEMO[s]; D[1].forEach(function(m){this.say(m);},this); this.put(s==="fix"?D[3]:s==="tr"||s==="style"?D[2]:""); if(!this.txt.textContent) this.clear(); this.show(s==="fix"?"kb":s);},
@@ -222,7 +225,7 @@ function segment(){
 if(DEMO) $$(".stage[data-scenes]").forEach(function(st){
   var order=(st.dataset.scenes||"fix").split(","), duo=el("div","duo"), P={ios:mk("ios"),android:mk("android")}, chips=$$(".chip",st), idx=0, clock=null, vis=false;
   if(st.dataset.os) OS=st.dataset.os;
-  duo.appendChild(P.android.box); duo.appendChild(P.ios.box); st.insertBefore(duo,chips[0]||null); st.appendChild(segment());
+  duo.appendChild(P.android.box); duo.appendChild(P.ios.box); st.insertBefore(duo,$(".chips",st)||chips[0]||null); st.appendChild(segment());
   function arrange(){["ios","android"].forEach(function(o){P[o].box.classList.toggle("front",o===OS);P[o].box.classList.toggle("back",o!==OS);});}
   function start(){
     if(clock) clock.dead=true; clock=null; P[OS==="ios"?"android":"ios"].freeze(order[0]);

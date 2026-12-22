@@ -227,9 +227,10 @@ background:var(--mesh);display:flex;flex-direction:column;
 .chip.hot{scale:1.09;box-shadow:0 0 0 1.5px var(--b2),0 18px 50px -14px var(--b2)}
 .stage{direction:ltr}[dir=rtl] .stage :is(.scr,.chip,.mac,.dock){direction:rtl}
 .ph,.mac{text-align:start}
-.chip:nth-of-type(1){left:-7%;top:26%}
-.chip:nth-of-type(2){right:-5%;top:33%;animation-delay:-2.3s}
-.chip:nth-of-type(3){right:-3%;top:62%;animation-delay:-4.6s}
+.chips{display:contents}
+.stage .chip{left:calc(50% + var(--w)*.3 + 20px - var(--sx,0px));top:15%;transform-origin:0 50%}
+.stage .chip:nth-of-type(2){top:34%;animation-delay:-2.3s}
+.stage .chip:nth-of-type(3){top:53%;animation-delay:-4.6s}
 a,button,select,summary,.chip,.seg,.glide{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 .chip,.seg,.btn,.get,.store,.menu-btn,.up,.swat{user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .chip:active{scale:.94}.get:active,.store:active{transform:scale(.96)}.menu-btn:active,.swat button:active{transform:scale(.9)}
@@ -506,11 +507,14 @@ body>footer{padding:40px 0 60px;font-size:14px;color:var(--faint)}
 .js .rv.in{opacity:1;transform:none}
 
 /* ---------- responsive ---------- */
+@media(min-width:1081px) and (max-width:1300px){
+  .stage:has(.chips){--sx:44px}.stage:has(.chips) .duo{translate:-44px 0}
+  .chip{height:42px;padding:0 14px 0 11px;font-size:13px;gap:7px}.chip svg{width:16px;height:16px}
+}
 @media(max-width:1080px){
   .hero{grid-template-columns:1fr;text-align:center;gap:44px;padding-top:128px;min-height:0}
   .hero .copy{align-items:center}.hero .actions{justify-content:center}
   .duo .ph.front{transform:translate3d(-17%,0,0) rotate(-2.5deg)}
-  .chip:nth-of-type(1){left:12%}.chip:nth-of-type(2){right:10%}.chip:nth-of-type(3){right:12%}
   .t,.t.wide{grid-column:span 3}
   .bento .t:last-child:nth-child(odd){grid-column:1/-1}
   .split,.promo{grid-template-columns:1fr;padding:44px 40px;gap:36px}[dir=rtl] .promo{padding:44px 40px}
@@ -546,11 +550,14 @@ body>footer{padding:40px 0 60px;font-size:14px;color:var(--faint)}
   .store{height:56px;padding:0 18px 0 15px}.store b{font-size:17px}
   .stage{--w:min(262px,64vw);height:calc(var(--w)*2.13 + 84px);align-items:start}
   .stage .seg{bottom:0}
+  .stage:has(.chips){height:auto;grid-template-columns:100%;justify-items:center;gap:26px 0}
+  .stage:has(.chips) .seg{position:relative;bottom:auto;left:auto;translate:none;order:1}
+  .stage .chips{order:2;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;position:relative;z-index:4;margin-top:-8px}
+  .stage .chips .chip{position:relative;left:auto;top:auto;animation:none;transform-origin:50% 50%}
   .duo .ph.front{transform:translate3d(-21%,0,0) rotate(-2.5deg)}
   .duo .ph.back{transform:translate3d(40%,-1%,-190px) rotate(7deg)}
   .chip{height:40px;padding:0 13px 0 10px;font-size:13px;gap:6px}.chip svg{width:16px;height:16px}
-  .chip:nth-of-type(1){left:auto;right:-6px;top:15%}.chip:nth-of-type(2){right:-6px;top:34%}.chip:nth-of-type(3){right:-6px;top:53%}
-  .chip.hot{scale:1.05;transform-origin:100% 50%}
+  .chip.hot{scale:1.04}
   .head{margin-bottom:40px}
   .bento{grid-template-columns:1fr;gap:14px}.t,.t.wide,.mt .t,.mt .t.wide{grid-column:auto;min-height:390px}
   .t .cap{padding:26px 24px 0}.t.low .cap{padding:0 24px 26px}
