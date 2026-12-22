@@ -45,7 +45,14 @@
   ],
   "calc": [
    "(5250+3780)×1.1÷4=2483.25"
-  ]
+  ],
+  "pic": {
+   "fix": "anya",
+   "style": "oleg",
+   "reply": "katya",
+   "tr": "lucia",
+   "clip": "courier"
+  }
  },
  "ru": {
   "on": "в сети",
@@ -93,7 +100,14 @@
   ],
   "calc": [
    "(5250+3780)×1,1÷4=2483,25"
-  ]
+  ],
+  "pic": {
+   "fix": "anya",
+   "style": "oleg",
+   "reply": "katya",
+   "tr": "mike",
+   "clip": "courier"
+  }
  },
  "es": {
   "on": "en línea",
@@ -141,7 +155,14 @@
   ],
   "calc": [
    "(5250+3780)×1,1÷4=2483,25"
-  ]
+  ],
+  "pic": {
+   "fix": "anya",
+   "style": "oleg",
+   "reply": "katya",
+   "tr": "mike",
+   "clip": "courier"
+  }
  },
  "pt": {
   "on": "online",
@@ -189,7 +210,14 @@
   ],
   "calc": [
    "(5250+3780)×1,1÷4=2483,25"
-  ]
+  ],
+  "pic": {
+   "fix": "anya",
+   "style": "oleg",
+   "reply": "katya",
+   "tr": "mike",
+   "clip": "courier"
+  }
  },
  "fr": {
   "on": "en ligne",
@@ -237,7 +265,14 @@
   ],
   "calc": [
    "(5250+3780)×1,1÷4=2483,25"
-  ]
+  ],
+  "pic": {
+   "fix": "anya",
+   "style": "oleg",
+   "reply": "katya",
+   "tr": "mike",
+   "clip": "courier"
+  }
  },
  "de": {
   "on": "online",
@@ -285,7 +320,14 @@
   ],
   "calc": [
    "(5250+3780)×1,1÷4=2483,25"
-  ]
+  ],
+  "pic": {
+   "fix": "anya",
+   "style": "oleg",
+   "reply": "katya",
+   "tr": "mike",
+   "clip": "courier"
+  }
  },
  "it": {
   "on": "online",
@@ -333,7 +375,14 @@
   ],
   "calc": [
    "(5250+3780)×1,1÷4=2483,25"
-  ]
+  ],
+  "pic": {
+   "fix": "anya",
+   "style": "oleg",
+   "reply": "katya",
+   "tr": "mike",
+   "clip": "courier"
+  }
  },
  "nl": {
   "on": "online",
@@ -381,7 +430,14 @@
   ],
   "calc": [
    "(5250+3780)×1,1÷4=2483,25"
-  ]
+  ],
+  "pic": {
+   "fix": "anya",
+   "style": "oleg",
+   "reply": "katya",
+   "tr": "mike",
+   "clip": "courier"
+  }
  },
  "pl": {
   "on": "online",
@@ -429,7 +485,14 @@
   ],
   "calc": [
    "(5250+3780)×1,1÷4=2483,25"
-  ]
+  ],
+  "pic": {
+   "fix": "anya",
+   "style": "oleg",
+   "reply": "katya",
+   "tr": "mike",
+   "clip": "courier"
+  }
  },
  "uk": {
   "on": "у мережі",
@@ -477,7 +540,14 @@
   ],
   "calc": [
    "(5250+3780)×1,1÷4=2483,25"
-  ]
+  ],
+  "pic": {
+   "fix": "anya",
+   "style": "oleg",
+   "reply": "katya",
+   "tr": "mike",
+   "clip": "courier"
+  }
  },
  "tr": {
   "on": "çevrimiçi",
@@ -525,7 +595,14 @@
   ],
   "calc": [
    "(5250+3780)×1,1÷4=2483,25"
-  ]
+  ],
+  "pic": {
+   "fix": "anya",
+   "style": "oleg",
+   "reply": "katya",
+   "tr": "mike",
+   "clip": "courier"
+  }
  },
  "id": {
   "on": "online",
@@ -573,7 +650,14 @@
   ],
   "calc": [
    "(5250+3780)×1,1÷4=2483,25"
-  ]
+  ],
+  "pic": {
+   "fix": "e_w1",
+   "style": "e_m",
+   "reply": "e_w2",
+   "tr": "mike",
+   "clip": "e_c"
+  }
  },
  "vi": {
   "on": "Đang hoạt động",
@@ -621,7 +705,14 @@
   ],
   "calc": [
    "(5250+3780)×1,1÷4=2483,25"
-  ]
+  ],
+  "pic": {
+   "fix": "e_w1",
+   "style": "e_m",
+   "reply": "e_w2",
+   "tr": "mike",
+   "clip": "e_c"
+  }
  },
  "th": {
   "on": "ออนไลน์",
@@ -669,7 +760,14 @@
   ],
   "calc": [
    "(5250+3780)×1.1÷4=2483.25"
-  ]
+  ],
+  "pic": {
+   "fix": "e_w1",
+   "style": "e_m",
+   "reply": "e_w2",
+   "tr": "mike",
+   "clip": "e_c"
+  }
  },
  "zh": {
   "on": "在线",
@@ -717,7 +815,14 @@
   ],
   "calc": [
    "(5250+3780)×1.1÷4=2483.25"
-  ]
+  ],
+  "pic": {
+   "fix": "e_w1",
+   "style": "e_m",
+   "reply": "e_w2",
+   "tr": "mike",
+   "clip": "e_c"
+  }
  },
  "ja": {
   "on": "オンライン",
@@ -765,7 +870,14 @@
   ],
   "calc": [
    "(5250+3780)×1.1÷4=2483.25"
-  ]
+  ],
+  "pic": {
+   "fix": "e_w1",
+   "style": "e_m",
+   "reply": "e_w2",
+   "tr": "mike",
+   "clip": "e_c"
+  }
  },
  "ko": {
   "on": "온라인",
@@ -813,7 +925,14 @@
   ],
   "calc": [
    "(5250+3780)×1.1÷4=2483.25"
-  ]
+  ],
+  "pic": {
+   "fix": "e_w1",
+   "style": "e_m",
+   "reply": "e_w2",
+   "tr": "mike",
+   "clip": "e_c"
+  }
  },
  "hi": {
   "on": "ऑनलाइन",
@@ -861,7 +980,14 @@
   ],
   "calc": [
    "(5250+3780)×1.1÷4=2483.25"
-  ]
+  ],
+  "pic": {
+   "fix": "s_w1",
+   "style": "s_m",
+   "reply": "s_w2",
+   "tr": "mike",
+   "clip": "s_c"
+  }
  },
  "ar": {
   "on": "متصل",
@@ -909,7 +1035,14 @@
   ],
   "calc": [
    "(5250+3780)×1.1÷4=2483.25"
-  ]
+  ],
+  "pic": {
+   "fix": "s_w1",
+   "style": "s_m",
+   "reply": "s_w2",
+   "tr": "mike",
+   "clip": "s_c"
+  }
  },
  "fa": {
   "on": "آنلاین",
@@ -957,6 +1090,13 @@
   ],
   "calc": [
    "(5250+3780)×1.1÷4=2483.25"
-  ]
+  ],
+  "pic": {
+   "fix": "s_w1",
+   "style": "s_m",
+   "reply": "s_w2",
+   "tr": "mike",
+   "clip": "s_c"
+  }
  }
 }

@@ -62,11 +62,11 @@ paint(); sysDark.addEventListener("change",paint);
 if(nav){
   var names={ru:["Как на устройстве","Светлая","Тёмная"],uk:["Як на пристрої","Світла","Темна"],es:["Como el dispositivo","Claro","Oscuro"],de:["Wie das Gerät","Hell","Dunkel"],fr:["Comme l’appareil","Clair","Sombre"]}[root.lang]||["Match device","Light","Dark"];
   var th=el("div","thm",[["","<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/>"],["light","<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400\"/>"],["dark","<path d=\"M20 14.500A8 8 0 119.500 4a6.500 6.500 0 0010.500 10.500z\"/>"]].map(function(x,i){return '<button type="button" data-t="'+x[0]+'" title="'+names[i]+'" aria-label="'+names[i]+'">'+svg(x[1])+"</button>";}).join(""));
-  var mark=function(){$$("button",th).forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===picked);});}; mark();
+  var markTheme=function(){$$("button",th).forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===picked);});}; markTheme();
   var home=function(){var small=matchMedia("(max-width: 1020px)").matches; (small?$(".links",nav):$(".navright",nav)).insertBefore(th,small?null:$(".navright",nav).firstChild);}; home(); addEventListener("resize",home);
   th.addEventListener("click",function(e){
     var b=e.target.closest("button"); if(!b||b.dataset.t===picked) return; var was=isDark();
-    var set=function(){picked=b.dataset.t; try{picked?localStorage.setItem("tf_theme",picked):localStorage.removeItem("tf_theme");}catch(x){} var t=picked||guessed; if(t) root.dataset.theme=t; else delete root.dataset.theme; paint(); mark();};
+    var set=function(){picked=b.dataset.t; try{picked?localStorage.setItem("tf_theme",picked):localStorage.removeItem("tf_theme");}catch(x){} var t=picked||guessed; if(t) root.dataset.theme=t; else delete root.dataset.theme; paint(); markTheme();};
     var t2=b.dataset.t||guessed, will=t2?t2==="dark":sysDark.matches; buzz(8);
     if(d.startViewTransition&&!still&&will!==was){ // the new theme opens like a drop from the button
       var q=b.getBoundingClientRect(); root.style.setProperty("--ox",q.left+q.width/2+"px"); root.style.setProperty("--oy",q.top+q.height/2+"px"); root.dataset.swap=""; nav.style.viewTransitionName="none";
@@ -163,7 +163,7 @@ var AV={fix:"#ff8a3d",style:"#6b6cf6",reply:"#f0559a",tr:"#22b573",clip:"#f2a516
 function Phone(os){
   this.os=os; this.box=el("div","ph "+os);
   this.box.setAttribute("aria-hidden","true");
-  this.box.innerHTML='<div class="scr"><div class="sb"><span>9:41</span>'+ICON.sb+'</div><div class="who"><i></i><div><b></b><small></small></div></div><div class="msgs"></div><div class="fld"><div class="txt hint"></div><span class="send">'+ICON.send+'</span></div><div class="kb"></div></div>';
+  this.box.innerHTML='<div class="scr"><i class="wl"></i><div class="sb"><span>9:41</span>'+ICON.sb+'</div><div class="who"><i></i><div><b></b><small></small></div></div><div class="msgs"></div><div class="fld"><div class="txt hint"></div><span class="send">'+ICON.send+'</span></div><div class="kb"></div></div>';
   this.kb=$(".kb",this.box); this.txt=$(".txt",this.box); this.msgs=$(".msgs",this.box); this.im={}; this.now=null;
   this.show("kb"); this.head("fix"); this.clear();
 }
@@ -172,7 +172,7 @@ Phone.prototype={
   load:function(n){var t=this; if(!this.im[n]){var i=this.im[n]=new Image(); i.alt=""; i.decoding="async"; i.src=this.src(n); this.kb.appendChild(i);} return this.im[n];},
   theme:function(){for(var n in this.im) this.im[n].src=this.src(n);},
   show:function(n){var i=this.load(n); for(var k in this.im) this.im[k].classList.toggle("on",k===n); this.kb.style.height="calc(var(--w)*.948*"+RATIO[this.os][n].toFixed(4)+")"; this.now=n; return i;},
-  head:function(s){var n=DEMO[s][0]; $(".who i",this.box).textContent=[].slice.call(n)[0]||""; this.box.style.setProperty("--av",AV[s]); $(".who b",this.box).textContent=n; $(".who small",this.box).textContent=DEMO.on;},
+  head:function(s){var n=DEMO[s][0]; $(".who i",this.box).style.backgroundImage="url(/images/people/"+DEMO.pic[s]+".webp?v=1)"; this.box.style.setProperty("--av",AV[s]); $(".who b",this.box).textContent=n; $(".who small",this.box).textContent=DEMO.on;},
   say:function(t,me){var b=el("div","bub"+(me?" me":"")); b.dir="auto"; b.textContent=t; this.msgs.appendChild(b); while(this.msgs.children.length>4) this.msgs.firstChild.remove(); return b;},
   clear:function(){this.txt.className="txt hint"; this.txt.dir="auto"; this.txt.textContent=DEMO.hint;},
   put:function(t,morph){this.txt.className="txt"; this.txt.dir="auto"; if(!morph||RTL){this.txt.textContent=t;return;}
